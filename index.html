@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="idcard.css?v=4">
   <link rel="stylesheet" href="brochure.css?v=4">
   <link rel="stylesheet" href="xpbook.css?v=6">
-  <link rel="stylesheet" href="themes.css?v=6">
+  <link rel="stylesheet" href="themes.css?v=7">
   <link rel="stylesheet" href="seasons.css?v=14">
   <link rel="stylesheet" href="accordion.css?v=5">
   <link rel="stylesheet" href="tglobe.css?v=10">
@@ -51,8 +51,8 @@
   <link rel="stylesheet" href="cta.css?v=5">
   <link rel="stylesheet" href="ticket.css?v=4">
   <link rel="stylesheet" href="brand.css?v=4">
-  <link rel="stylesheet" href="perf.css?v=10">
-  <link rel="stylesheet" href="works.css?v=13">
+  <link rel="stylesheet" href="perf.css?v=11">
+  <link rel="stylesheet" href="works.css?v=15">
   <link rel="stylesheet" href="typer.css?v=1">
   <link rel="stylesheet" href="meet.css?v=6">
   <link rel="stylesheet" href="certs.css?v=7">
@@ -959,9 +959,10 @@
 
         <div class="wk-tabs reveal" role="tablist" aria-label="Sample work">
           <button type="button" role="tab" id="wkTab1" aria-controls="wkLead" aria-selected="true"><i class="fa-solid fa-magnifying-glass-chart"></i> Lead Generation</button>
+          <button type="button" role="tab" id="wkTab5" aria-controls="wkCrm" aria-selected="false"><i class="fa-solid fa-address-book"></i> HubSpot CRM</button>
+          <button type="button" role="tab" id="wkTab6" aria-controls="wkStudio" aria-selected="false"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Workspace</button>
           <button type="button" role="tab" id="wkTab2" aria-controls="wkSocial" aria-selected="false"><i class="fa-regular fa-calendar-days"></i> Social Media Scheduling</button>
           <button type="button" role="tab" id="wkTab3" aria-controls="wkContent" aria-selected="false"><i class="fa-solid fa-pen-ruler"></i> Content Creation</button>
-          <button type="button" role="tab" id="wkTab4" aria-controls="wkCal" aria-selected="false"><i class="fa-regular fa-calendar-check"></i> Calendar Management</button>
         </div>
 
         <div class="wk reveal" id="wkLead" role="tabpanel" aria-labelledby="wkTab1">
@@ -1132,7 +1133,6 @@
             <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
               <button type="button" data-set="buf" aria-pressed="true"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
               <button type="button" data-set="plan" aria-pressed="false"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
-              <button type="button" data-set="notion" aria-pressed="false"><i class="fa-solid fa-n"></i> Content planner <small>Notion</small></button>
             </div>
             <div class="wk-bar">
               <span class="wk-gs sc-gs" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
@@ -1197,7 +1197,6 @@
             <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
               <button type="button" data-set="buf" aria-pressed="false"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
               <button type="button" data-set="plan" aria-pressed="true"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
-              <button type="button" data-set="notion" aria-pressed="false"><i class="fa-solid fa-n"></i> Content planner <small>Notion</small></button>
             </div>
             <div class="wk-bar">
               <span class="wk-gs" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
@@ -1287,56 +1286,6 @@
             <p class="wk-foot"><i class="fa-solid fa-circle-info"></i> A preview of weeks 1 and 2: published posts first, then what’s scheduled next.</p>
           </div>
           </div>
-          <div class="wk-set" data-set="notion" hidden>
-          <aside class="wk-brief">
-            <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
-            <h3>Build a monthly social media planner in Notion: the strategy on top, a content database below.</h3>
-            <ul class="wk-stats">
-              <li><b>4</b><small>Content types</small></li>
-              <li><b>4</b><small>Platforms</small></li>
-              <li><b>2</b><small>Checks per post</small></li>
-            </ul>
-            <p class="wk-sub">Strategy notes</p>
-            <ul class="nt-notes">
-              <li><b>Audience</b>Small business owners who need admin and client support</li>
-              <li><b>Content mix</b>VA tips, service offers, behind-the-scenes posts and engagement questions</li>
-              <li><b>December reminder</b>Turn the Christmas Day post into a holiday greeting and move the follow-up tips to December 30</li>
-            </ul>
-            <p class="wk-sub">How I worked</p>
-            <ol class="wk-steps">
-              <li><i class="fa-solid fa-compass"></i><span><b>Set the strategy</b>Wrote the audience, content mix and monthly reminders at the top of the page</span></li>
-              <li><i class="fa-solid fa-database"></i><span><b>Build the database</b>Category, platform, title, caption, graphic, hashtags, date and focus keyword for every post</span></li>
-              <li><i class="fa-solid fa-square-check"></i><span><b>Track progress</b>Two checkboxes per post: graphic created, content created</span></li>
-              <li><i class="fa-regular fa-copy"></i><span><b>Reuse</b>One section per month, duplicated for the next month</span></li>
-            </ol>
-          </aside>
-
-          <div class="wk-sheet">
-            <div class="wk-sheets" role="group" aria-label="Choose a social media sample">
-              <button type="button" data-set="buf" aria-pressed="false"><i class="fa-brands fa-buffer"></i> Publishing calendar <small>Buffer</small></button>
-              <button type="button" data-set="plan" aria-pressed="false"><i class="fa-solid fa-table-list"></i> 2-week content plan <small>Google Sheets</small></button>
-              <button type="button" data-set="notion" aria-pressed="true"><i class="fa-solid fa-n"></i> Content planner <small>Notion</small></button>
-            </div>
-            <div class="wk-bar">
-              <span class="wk-gs nt-gs" aria-hidden="true"><i class="fa-solid fa-n"></i></span>
-              <span class="wk-title"><b>Social Media Planner · December 2026</b><small>Notion · Content planner database</small></span>
-              <button type="button" class="wk-orig" data-src="assets/works/notion-planner.jpg" data-cap="My original Notion page: Social Media Planner, December 2026"><i class="fa-regular fa-image"></i><span>View original</span></button>
-            </div>
-            <div class="wk-scroll nt-wrap">
-              <p class="nt-h"><span>Month · December 2026</span>Content planner</p>
-              <table class="wk-table nt-table">
-                <thead><tr><th>Category</th><th>Platform</th><th>Title</th><th>Hashtags</th><th>Date</th><th>Focus keyword</th><th>Graphic</th><th>Content</th></tr></thead>
-                <tbody>
-                <tr style="--r:0"><td><span class="nt-cat nt-car">Carousel</span></td><td><span class="nt-pf nt-ig">Instagram</span><span class="nt-pf nt-fb">Facebook</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Meet Your Virtual Assistant</b><small>Hi, I’m Lyn! 👋 I help business…</small></td><td class="nt-tags">#LynVA #VirtualAssistant #AdminSupport #ClientSupport</td><td class="nt-date">Dec 4, 2026</td><td>Virtual assistant</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
-                <tr style="--r:1"><td><span class="nt-cat nt-reel">Reel</span></td><td><span class="nt-pf nt-fb">Facebook</span><span class="nt-pf nt-ig">Instagram</span><span class="nt-pf nt-tt">TikTok</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> A Day in the Life of a Virtual Assistant</b><small>Coffee ready. Inbox open. Let’s…</small></td><td class="nt-tags">#VALife #DayInTheLife #VirtualAssistant #AdminSupport</td><td class="nt-date">Dec 5, 2026</td><td>Virtual assistant daily tasks</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
-                <tr style="--r:2"><td><span class="nt-cat nt-info">Infographic</span></td><td><span class="nt-pf nt-fb">Facebook</span><span class="nt-pf nt-ig">Instagram</span><span class="nt-pf nt-pin">Pinterest</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> The Benefits of Hiring a Virtual Assistant</b><small>Your time is valuable—and daily…</small></td><td class="nt-tags">#VirtualAssistantServices #Delegation #BusinessSupport #SmallBusinessOwner</td><td class="nt-date">Dec 6, 2026</td><td>Benefits of having a virtual assistant</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
-                <tr style="--r:3"><td><span class="nt-cat nt-svc">Service offer</span></td><td><span class="nt-pf nt-fb">Facebook</span><span class="nt-pf nt-ig">Instagram</span></td><td class="nt-title"><b><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Need Help Managing Your Business?</b><small>An extra pair of hands can make…</small></td><td class="nt-tags">#VirtualAssistantServices #CustomerSupport #AdministrativeSupport #LynVA</td><td class="nt-date">Dec 7, 2026</td><td>Need Help?</td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Graphic created"></i></td><td class="nt-ck"><i class="fa-solid fa-square-check" aria-label="Content created"></i></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="wk-foot"><i class="fa-solid fa-circle-info"></i> The first week of December. Captions are shortened here, as in the Notion table view.</p>
-          </div>
-          </div>
         </div>
         <div class="wk wk-content reveal" id="wkContent" role="tabpanel" aria-labelledby="wkTab3" hidden>
           <aside class="wk-brief">
@@ -1389,90 +1338,105 @@
           </div>
         </div>
 
-        <div class="wk wk-cal reveal" id="wkCal" role="tabpanel" aria-labelledby="wkTab4" hidden>
+        <div class="wk wk-cs reveal" id="wkCrm" role="tabpanel" aria-labelledby="wkTab5" hidden>
           <aside class="wk-brief">
-            <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
-            <h3>Keep a busy month organized: sessions, meeting links, reminders and holidays, across time zones.</h3>
+            <p class="wk-kick"><i class="fa-solid fa-flask"></i> Self-initiated training project</p>
+            <h3>Managing a Simulated B2B Outbound Campaign with HubSpot CRM</h3>
             <ul class="wk-stats">
-              <li><b>6</b><small>Sessions booked</small></li>
-              <li><b>6</b><small>Holidays tracked</small></li>
-              <li><b>3</b><small>Time zones</small></li>
+              <li><b>10</b><small>Mock leads</small></li>
+              <li><b>0</b><small>Import errors</small></li>
+              <li><b>10</b><small>Contacts assigned</small></li>
+              <li><b>11</b><small>Tasks scheduled</small></li>
+              <li><b>1</b><small>Static segment</small></li>
+              <li><b>$800</b><small>Simulated deal</small></li>
             </ul>
             <p class="wk-sub">How I worked</p>
             <ol class="wk-steps">
-              <li><i class="fa-regular fa-calendar-plus"></i><span><b>Schedule</b>Created each event with a clear title, time and the Zoom link inside</span></li>
-              <li><i class="fa-regular fa-bell"></i><span><b>Remind</b>Set a 30-minute reminder so nothing starts late</span></li>
-              <li><i class="fa-solid fa-earth-europe"></i><span><b>Time zones</b>Added world clocks for the United Kingdom and Italy next to Manila time</span></li>
-              <li><i class="fa-solid fa-flag"></i><span><b>Holidays</b>Turned on the Philippine holiday calendar to plan around days off</span></li>
+              <li><i class="fa-solid fa-user-tag"></i><span><b>Classify</b>Set lifecycle stage and lead status, then moved a lead from Lead to Opportunity</span></li>
+              <li><i class="fa-solid fa-phone"></i><span><b>Log</b>Recorded a call, a research note and a follow-up task on the contact</span></li>
+              <li><i class="fa-solid fa-chart-column"></i><span><b>Pipeline</b>Created a deal with amount, close date and service details, and moved it through the stages</span></li>
+              <li><i class="fa-solid fa-file-import"></i><span><b>Import</b>Mapped a CSV of 10 leads to contact properties, with zero errors</span></li>
+              <li><i class="fa-solid fa-filter"></i><span><b>Segment</b>Built a static segment of the new leads for outbound outreach</span></li>
+              <li><i class="fa-solid fa-list-check"></i><span><b>Assign &amp; schedule</b>Assigned an owner in bulk and created an email task for each lead</span></li>
             </ol>
           </aside>
 
           <div class="wk-sheet">
             <div class="wk-bar">
-              <span class="wk-gs gc-gs" aria-hidden="true"><b>14</b></span>
-              <span class="wk-title"><b>December 2026 · Month view</b><small>Google Calendar · Manila time</small></span>
-              <button type="button" class="wk-orig" data-src="assets/works/google-calendar.png" data-cap="My original Google Calendar, December 2026 (meeting links hidden for privacy)"><i class="fa-regular fa-image"></i><span>View original</span></button>
+              <span class="wk-gs cs-gs" aria-hidden="true"><i class="fa-brands fa-hubspot"></i></span>
+              <span class="wk-title"><b>Task Meadow – B2B Outbound Campaign</b><small>HubSpot CRM · 12 screenshots, in order</small></span>
             </div>
-            <div class="gc-stage">
-              <div class="wk-scroll sc-scroll">
-                <div class="sc-cal gc-cal">
-                  <span class="sc-h">Sun</span><span class="sc-h">Mon</span><span class="sc-h">Tue</span><span class="sc-h">Wed</span><span class="sc-h">Thu</span><span class="sc-h">Fri</span><span class="sc-h">Sat</span>
-                <div class="gc-day gc-out"><b>29</b></div>
-                <div class="gc-day"><b>30</b><span class="gc-hol">Bonifacio Day</span></div>
-                <div class="gc-day"><b><small>Dec</small> 1</b></div>
-                <div class="gc-day"><b>2</b><span class="gc-ev">1am <b>(CS) Marilyn Dela Cruz and Gu…</b></span><span class="gc-ev">7pm <b>LeadGen2</b></span></div>
-                <div class="gc-day"><b>3</b></div>
-                <div class="gc-day"><b>4</b><span class="gc-ev gc-inv">8pm <b>Exclusive Training Session</b></span></div>
-                <div class="gc-day"><b>5</b><span class="gc-ev">7pm <b>Email Marketing1</b></span></div>
-                <div class="gc-day"><b>6</b></div>
-                <div class="gc-day"><b>7</b></div>
-                <div class="gc-day"><b>8</b></div>
-                <div class="gc-day"><b>9</b><span class="gc-ev gc-on">7pm <b>Email Marketing2</b></span></div>
-                <div class="gc-day"><b>10</b></div>
-                <div class="gc-day"><b>11</b></div>
-                <div class="gc-day"><b>12</b><span class="gc-ev">7pm <b>LinkedIn Client Hunting</b></span></div>
-                <div class="gc-day"><b>13</b></div>
-                <div class="gc-day gc-today"><b>14</b></div>
-                <div class="gc-day"><b>15</b></div>
-                <div class="gc-day"><b>16</b></div>
-                <div class="gc-day"><b>17</b></div>
-                <div class="gc-day"><b>18</b></div>
-                <div class="gc-day"><b>19</b></div>
-                <div class="gc-day"><b>20</b></div>
-                <div class="gc-day"><b>21</b></div>
-                <div class="gc-day"><b>22</b></div>
-                <div class="gc-day"><b>23</b></div>
-                <div class="gc-day"><b>24</b><span class="gc-hol">Christmas Eve</span></div>
-                <div class="gc-day"><b>25</b><span class="gc-hol">Christmas Day</span></div>
-                <div class="gc-day"><b>26</b></div>
-                <div class="gc-day"><b>27</b></div>
-                <div class="gc-day"><b>28</b></div>
-                <div class="gc-day"><b>29</b></div>
-                <div class="gc-day"><b>30</b><span class="gc-hol">Rizal Day</span></div>
-                <div class="gc-day"><b>31</b><span class="gc-hol">New Year’s Eve</span></div>
-                <div class="gc-day gc-out"><b><small>Jan</small> 1</b><span class="gc-hol">New Year’s Day</span></div>
-                <div class="gc-day gc-out"><b>2</b></div>
-                </div>
+            <div class="cs-gal">
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-01.jpg" data-cap="1. Contact record: created, classified as a Lead, with a research note and follow-up task"><img src="assets/works/hs-01-t.jpg" alt="HubSpot contact record with activity timeline" width="640" height="319" loading="lazy"><span><b>01</b>Contact created and classified</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-02.jpg" data-cap="2. Deal record: $800 simulated deal with owner, close date and service details"><img src="assets/works/hs-02-t.jpg" alt="HubSpot deal record" width="640" height="316" loading="lazy"><span><b>02</b>Deal record set up</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-03.jpg" data-cap="3. Sales pipeline: the deal moved to Qualified To Buy"><img src="assets/works/hs-03-t.jpg" alt="HubSpot sales pipeline board" width="640" height="321" loading="lazy"><span><b>03</b>Pipeline stage updated</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-04.jpg" data-cap="4. Contact moved to Opportunity, with a logged call and note"><img src="assets/works/hs-04-t.jpg" alt="HubSpot contact record showing Opportunity stage" width="640" height="318" loading="lazy"><span><b>04</b>Lead moved to Opportunity</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-05.jpg" data-cap="5. Bulk import: CSV columns mapped to HubSpot contact properties"><img src="assets/works/hs-05-t.jpg" alt="HubSpot import column mapping" width="640" height="318" loading="lazy"><span><b>05</b>Import columns mapped</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-06.jpg" data-cap="6. Import summary: 10 rows, 10 new records, 0 errors (account email hidden)"><img src="assets/works/hs-06-t.jpg" alt="HubSpot import summary with zero errors" width="640" height="315" loading="lazy"><span><b>06</b>10 records, 0 errors</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-07.jpg" data-cap="7. Contacts view after the import, before owners were assigned"><img src="assets/works/hs-07-t.jpg" alt="HubSpot contacts list" width="640" height="318" loading="lazy"><span><b>07</b>Contacts reviewed</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-08.jpg" data-cap="8. Segment builder: lead status is New"><img src="assets/works/hs-08-t.jpg" alt="HubSpot segment filter builder" width="640" height="316" loading="lazy"><span><b>08</b>Segment filter built</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-09.jpg" data-cap="9. Static segment: B2B e-commerce prospects, 10 contacts"><img src="assets/works/hs-09-t.jpg" alt="HubSpot static segment overview" width="640" height="316" loading="lazy"><span><b>09</b>Static segment saved</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-10.jpg" data-cap="10. Bulk action: 10 contacts assigned to an owner"><img src="assets/works/hs-10-t.jpg" alt="HubSpot bulk assign of 10 contacts" width="640" height="315" loading="lazy"><span><b>10</b>Owner assigned in bulk</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-11.jpg" data-cap="11. Outreach task on a contact record, due December 18"><img src="assets/works/hs-11-t.jpg" alt="HubSpot task on a contact record" width="640" height="319" loading="lazy"><span><b>11</b>Outreach task created</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/hs-12.jpg" data-cap="12. Task queue: 11 outreach tasks ready to start"><img src="assets/works/hs-12-t.jpg" alt="HubSpot task list with 11 tasks" width="640" height="318" loading="lazy"><span><b>12</b>11 tasks in the queue</span></button>
+            </div>
+            <p class="wk-foot"><i class="fa-solid fa-shield-halved"></i> Training project on a free HubSpot account. Fictional leads with example.com emails, no client data.</p>
+          </div>
+        </div>
+
+        <div class="wk wk-cs reveal" id="wkStudio" role="tabpanel" aria-labelledby="wkTab6" hidden>
+          <aside class="wk-brief">
+            <p class="wk-kick"><i class="fa-solid fa-seedling"></i> Personal project · AI-assisted build</p>
+            <h3>Designing an AI-Assisted Workspace for Content Management and VA Productivity</h3>
+            <ul class="wk-stats">
+              <li><b>44</b><small>Posts planned</small></li>
+              <li><b>7</b><small>Themes</small></li>
+              <li><b>209</b><small>Tests passed</small></li>
+            </ul>
+            <p class="wk-sub">My role</p>
+            <ol class="wk-steps">
+              <li><i class="fa-solid fa-lightbulb"></i><span><b>Initiative</b>Saw my content, planners and VA tools spread across separate places, and set out to bring them into one private workspace</span></li>
+              <li><i class="fa-solid fa-map"></i><span><b>Project management</b>Set the scope, split it into phases, backed up before each one and approved it before work moved on</span></li>
+              <li><i class="fa-solid fa-diagram-project"></i><span><b>Workflow design</b>Mapped how a post goes from idea to calendar, with statuses, collections and PHT/EST posting times, in a Tuscan Meadow look</span></li>
+              <li><i class="fa-solid fa-puzzle-piece"></i><span><b>Problem-solving</b>Set the rules so older backups restore without wiping newer records, and the hosted version stays locked if a setting goes missing</span></li>
+              <li><i class="fa-solid fa-robot"></i><span><b>AI collaboration</b>Briefed an AI coding assistant in plain language, then tested desktop, mobile, themes and restores before approving</span></li>
+            </ol>
+          </aside>
+
+          <div class="wk-sheet">
+            <div class="wk-bar">
+              <span class="wk-gs cs-gs cs-gs-ms" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+              <span class="wk-title"><b>The Meadow Studio</b><small>Phase 1 preview · sample content only</small></span>
+            </div>
+            <div class="cs-gal">
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/ms-1.jpg" data-cap="Workspace home with the new sidebar (Phase 1 preview)"><img src="assets/works/ms-1-t.jpg" alt="The Meadow Studio workspace home" width="640" height="422" loading="lazy"><span><b>01</b>Workspace home</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/ms-2.jpg" data-cap="Content Studio calendar inside the workspace"><img src="assets/works/ms-2-t.jpg" alt="Content calendar for January 2027" width="640" height="422" loading="lazy"><span><b>02</b>Content calendar</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/ms-3.jpg" data-cap="Post detail: carousel slides, caption, hashtags and posting time in PHT and EST"><img src="assets/works/ms-3-t.jpg" alt="Post detail with carousel and caption" width="640" height="500" loading="lazy"><span><b>03</b>Post and assets</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/ms-4.jpg" data-cap="Spring theme with the seasonal animation switched on"><img src="assets/works/ms-4-t.jpg" alt="Spring theme with falling petals" width="640" height="422" loading="lazy"><span><b>04</b>Seasonal animation</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/ms-5.jpg" data-cap="Settings: themes, animation switch and backup &amp; restore"><img src="assets/works/ms-5-t.jpg" alt="Settings with themes and backup" width="640" height="422" loading="lazy"><span><b>05</b>Themes and backup</span></button>
+              <button type="button" class="wk-orig cs-shot cs-tall" data-src="assets/works/ms-6.jpg" data-cap="Mobile view, 390 px wide"><img src="assets/works/ms-6-t.jpg" alt="The Meadow Studio on mobile" width="300" height="649" loading="lazy"><span><b>06</b>Mobile view</span></button>
+            </div>
+            <div class="cs-road">
+              <div>
+                <p class="wk-sub"><i class="fa-solid fa-circle-check"></i> Completed</p>
+                <ul class="cs-status">
+                  <li><i class="fa-solid fa-circle-check"></i>Content calendar, post gallery, collections, prompt library and progress tracker</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Graphics library: download single slides or whole carousels, upload new ones</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Private hosting behind a server-side password lock</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Phase 1: workspace sidebar, Tuscan Meadow and seasonal themes, seasonal animations</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Backup and restore of every record and uploaded graphic</li>
+                </ul>
               </div>
-              <div class="gc-side">
-                <div class="gc-card">
-                  <p class="gc-t"><i></i> Email Marketing2</p>
-                  <p class="gc-when">Wednesday, 9 December · 7:00 – 10:00pm</p>
-                  <ul>
-                    <li><i class="fa-solid fa-video"></i> Zoom meeting link and passcode added</li>
-                    <li><i class="fa-solid fa-circle-info"></i> Joining instructions attached</li>
-                    <li><i class="fa-regular fa-bell"></i> 30 minutes before</li>
-                  </ul>
-                </div>
-                <div class="gc-clocks">
-                  <p class="wk-sub">World clocks</p>
-                  <div><span>Manila</span><b data-tz="Asia/Manila">--:--</b></div>
-                  <div><span>United Kingdom</span><b data-tz="Europe/London">--:--</b></div>
-                  <div><span>Italy</span><b data-tz="Europe/Rome">--:--</b></div>
-                </div>
+              <div class="cs-next">
+                <p class="wk-sub"><i class="fa-regular fa-circle"></i> Planned</p>
+                <ul class="cs-status">
+                  <li><i class="fa-regular fa-circle"></i>Phase 2: Task Manager, Career Hub, Resource Library, VA Toolkit and planners</li>
+                  <li><i class="fa-regular fa-circle"></i>Phase 3: Master Calendar and Home dashboard</li>
+                  <li><i class="fa-regular fa-circle"></i>Phase 4: full test pass and release</li>
+                </ul>
               </div>
             </div>
-            <p class="wk-foot"><i class="fa-solid fa-shield-halved"></i> Meeting links and passcodes are hidden for privacy.</p>
+            <p class="wk-foot"><i class="fa-solid fa-shield-halved"></i> Screenshots from a local preview with sample content. The private link and login are not shown.</p>
           </div>
         </div>
       </div>

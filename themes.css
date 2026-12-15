@@ -205,4 +205,6 @@
 .tp-fx[aria-checked="true"] .tp-sw2 { background: var(--green); }
 .tp-fx[aria-checked="true"] .tp-sw2::after { transform: translateX(16px); }
 .tpick .tp-fx[aria-checked="true"] { border-color: transparent; }
-#seasonFx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
+#seasonFx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+/* particles drift over the backgrounds only, behind text, cards and screenshots */
+.scene > .wrap { position: relative; z-index: 1; }

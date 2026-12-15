@@ -235,27 +235,26 @@
 .cp-ph small { font: 700 9.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .cp-sch { color: #fff; background: #5b3f8c; }
 @media (max-width: 700px) { .cp-ph { width: 72px; height: 88px; } }
-/* Notion content planner (dark, like the Notion page) */
-.nt-gs { background: #191919 !important; color: #fff !important; }
-.sc-pin { --c: #bd081c; }
-.nt-notes { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
-.nt-notes li { padding: 8px 11px; border-radius: 8px; background: #4a2236; color: #f6e9ef; font-size: 12.5px; line-height: 1.45; }
-.nt-notes b { display: block; font: 700 10px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #f2a7c4; }
-.nt-wrap { background: #191919; color: #e9e6e1; padding: 16px 14px 10px; }
-.nt-h { margin: 0 0 12px; font: 800 20px/1.1 Fraunces, Georgia, serif; letter-spacing: .02em; text-transform: uppercase; color: #fff; }
-.nt-h span { display: block; margin-bottom: 6px; font: 700 13px var(--f-body); letter-spacing: .04em; color: #e0457b; text-transform: uppercase; }
-.nt-table th { background: #191919 !important; color: #9b9a97 !important; border-bottom: 1px solid #2f2f2f !important; }
-.nt-table td { border-bottom: 1px solid #2f2f2f; color: #e9e6e1; font-size: 12.5px; vertical-align: top; }
-.nt-table td b { color: #fff; font-weight: 700; }
-.nt-table td small { color: #9b9a97; font-style: italic; margin-top: 3px; }
-.nt-table tbody tr:hover { background: #222 !important; }
-.nt-title i { color: #9b9a97; margin-right: 3px; }
-.nt-cat, .nt-pf { display: inline-block; margin: 0 4px 4px 0; padding: 2px 7px; border-radius: 4px; font: 600 11.5px var(--f-body); color: #fff; white-space: nowrap; }
-.nt-car { background: #8a3a3a; } .nt-reel { background: #7a3a52; } .nt-info { background: #2e6b45; } .nt-svc { background: #5d3f86; }
-.nt-ig { background: #7a3a52; } .nt-fb { background: #28456c; } .nt-tt { background: #373737; } .nt-pin { background: #8a4a1f; }
-.nt-tags { color: #cfcac2 !important; font-size: 12px !important; word-break: break-word; max-width: 190px; }
-.nt-date { white-space: nowrap; }
-.nt-ck { text-align: center; color: #2383e2; font-size: 16px; }
-.nt-table { min-width: 1020px; }
-.nt-title { min-width: 190px; }
-.nt-tags { min-width: 170px; }
+
+/* Case studies (HubSpot CRM, The Meadow Studio): screenshot galleries that open in the existing lightbox */
+.cs-gs { background: #ff7a59; }
+.cs-gs-ms { background: #454f40; }
+.cs-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 14px; }
+.cs-gal .cs-shot { margin: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; text-align: left; color: var(--ink); }
+.cs-gal .cs-shot:hover { background: var(--card); color: var(--ink); transform: translateY(-2px); box-shadow: 0 14px 26px -18px rgba(0, 0, 0, .5); }
+.cs-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; background: #e9ecef; border-bottom: 1px solid var(--line); }
+.cs-shot.cs-tall img { object-position: top center; }
+.cs-gal .cs-shot span { display: flex; gap: 8px; align-items: baseline; padding: 8px 10px; font: 600 12.5px/1.35 var(--f-body); }
+.cs-shot span b { flex: none; font: 700 11px var(--f-mono); color: var(--green); }
+.cs-road { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px 14px; }
+.cs-road > div { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--green) 7%, var(--card)); }
+.cs-road > .cs-next { background: transparent; border-style: dashed; }
+.cs-road .wk-sub i { color: var(--green); }
+.cs-road .cs-next .wk-sub i { color: var(--ink-2); }
+@media (max-width: 700px) { .cs-road { grid-template-columns: 1fr; padding: 0 10px 10px; } }
+.cs-status { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cs-status li { display: flex; gap: 8px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.cs-status i { flex: none; margin-top: 3px; color: var(--green); }
+.cs-next i { color: var(--ink-2); }
+.wk-lb-body img[src*="ms-6"] { width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width: 600px) { .cs-gal { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; } .cs-gal .cs-shot span { font-size: 11.5px; padding: 6px 8px; } }

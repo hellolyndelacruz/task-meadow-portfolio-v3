@@ -27,8 +27,7 @@
 /* things that animate forever get their own layer */
 .hero-photo, .sc-cloud, .smt-cloud, .ab-ring, .tl-co-ico::after { will-change: transform; }
 
-/* off-screen work: let the browser skip painting long sections until they are near */
-#certificates, #tools, #recommendations, #dream, #contact { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+/* content-visibility removed from #certificates, #tools, #recommendations, #dream, #contact: it made each section its own layer, so the seasonal particles drew over their text and cards */
 
 /* remaining looping animations: composited versions */
 @keyframes cue { 0% { opacity: 0; transform: translate(-50%, -2px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 18px); } }
