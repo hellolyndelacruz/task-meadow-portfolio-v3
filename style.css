@@ -164,13 +164,13 @@ p { margin: 0 0 1em; }
   outline: 3px dotted #fff; outline-offset: -1px; box-shadow: 0 3px 8px rgba(0,0,0,.22); transform: rotate(4deg); }
 .pc-stamp::before { content: ""; position: absolute; inset: 8px; background: var(--red); z-index: 0; }
 .pc-stamp > * { position: relative; z-index: 1; color: #fff; }
-.pc-stamp small { font: 700 11px var(--f-mono); letter-spacing: .12em; }
-.pc-stamp b { font: 600 11px var(--f-mono); }
+.pc-stamp small { font: 700 9px var(--f-mono); letter-spacing: .12em; }
+.pc-stamp b { font: 600 10px var(--f-mono); }
 .ps-cross { width: 30px; height: 30px; position: relative; }
 .ps-cross::before, .ps-cross::after { content: ""; position: absolute; background: #fff; left: 50%; top: 50%; transform: translate(-50%,-50%); }
 .ps-cross::before { width: 30px; height: 9px; } .ps-cross::after { width: 9px; height: 30px; }
 .pc-postmark { position: absolute; top: 58px; right: 92px; width: 92px; height: 92px; border-radius: 50%; border: 2px solid rgba(29,74,120,.55); display: grid; place-items: center; text-align: center; transform: rotate(-14deg); pointer-events: none; }
-.pc-postmark span { font: 600 11px/1.4 var(--f-mono); color: rgba(29,74,120,.7); letter-spacing: .1em; }
+.pc-postmark span { font: 600 10px/1.4 var(--f-mono); color: rgba(29,74,120,.7); letter-spacing: .1em; }
 .pc-postmark::after { content: ""; position: absolute; right: -70px; top: 30px; width: 80px; height: 30px; background: repeating-linear-gradient(transparent 0 5px, rgba(29,74,120,.45) 5px 7px); border-radius: 50%; }
 .tag-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; margin: 22px 0 26px; padding: 16px 18px; background: var(--sky); border-radius: 12px; border: 2px dashed rgba(47,111,174,.35); }
 .tag-info dt { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--blue-d); }
@@ -236,7 +236,7 @@ p { margin: 0 0 1em; }
 .mail-right { padding: 40px 36px 34px 28px; display: flex; flex-direction: column; gap: 22px; }
 .mail-stamp { align-self: flex-end; width: 130px; background: #fff; padding: 7px 7px 4px; box-shadow: 0 3px 8px rgba(0,0,0,.18); transform: rotate(5deg); outline: 3px dotted var(--paper); outline-offset: -1px; }
 .mail-stamp img { width: 100%; height: 90px; object-fit: cover; }
-.mail-stamp span { display: block; text-align: center; font: 600 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 0; }
+.mail-stamp span { display: block; text-align: center; font: 600 9.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 0; }
 .rating p { font-weight: 800; margin-bottom: 8px; }
 .rating ul { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0; }
 .rating li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: var(--ink-2); padding: 8px 2px; border-radius: 12px; }
@@ -904,7 +904,7 @@ html.loading .lockup *, html.loading .lockup .ch { animation-play-state: paused;
 .sp-val { position: absolute; top: 6px; right: 8px; font: 700 11px var(--f-mono); letter-spacing: .12em; color: rgba(255,255,255,.85); }
 .stamp b { display: block; font-size: 15.5px; line-height: 1.3; }
 .stamp small { display: block; min-height: 2.7em; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); }
-.stamp em { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font: 600 11px var(--f-mono); font-style: normal; text-transform: uppercase; letter-spacing: .08em; color: var(--blue-d); }
+.stamp em { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font: 600 10px var(--f-mono); font-style: normal; text-transform: uppercase; letter-spacing: .08em; color: var(--blue-d); }
 .tl-wrap.in .stamp { animation: stampIn .7s calc(var(--k) * 35ms + .2s) cubic-bezier(.2,.8,.2,1.2) backwards; }
 .tl-wrap.in .stamp.enter { animation: stampIn .55s calc(var(--e) * 45ms) cubic-bezier(.2,.8,.2,1.2) backwards; }
 .stamp.leave { opacity: 0; transform: scale(.85) rotate(var(--rot)); transition-duration: .2s; }
@@ -1335,7 +1335,7 @@ html.loading .loader { animation: none !important; background: transparent; }
 .fl-stats b { display: block; font: 800 22px var(--f-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .fl-stats small { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--ink-2); }
 .fl-stamp { position: absolute; right: 18%; top: 34%; display: flex; flex-direction: column; align-items: center; padding: 10px 18px; border: 4px double var(--red); border-radius: 14px; color: var(--red); background: color-mix(in srgb, var(--paper) 70%, transparent); transform: rotate(-12deg) scale(2.6); opacity: 0; animation: stampSlam .45s 3.4s cubic-bezier(.5,0,.75,0) forwards; }
-.fl-stamp small { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; }
+.fl-stamp small { font: 600 9px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; }
 .fl-stamp b { font: 800 30px/1 var(--f-display); letter-spacing: .06em; }
 .fl-stamp span { font: 700 11px var(--f-mono); letter-spacing: .16em; }
 @keyframes stampSlam { 70% { opacity: 1; transform: rotate(-12deg) scale(.92); } 100% { opacity: 1; transform: rotate(-12deg) scale(1); } }
@@ -1552,9 +1552,9 @@ html.loading .loader.leaving { animation: ldFade .6s ease-in .2s forwards !impor
 .cb-stats { display: flex; gap: 10px; align-items: baseline; font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--ink-2); }
 .cb-stats b { font: 800 18px var(--f-display); letter-spacing: 0; color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
 .cb-stamp { position: absolute; z-index: 5; left: calc(50% + var(--ww) / 2 - 80px); top: calc(50% + var(--wh) / 2 - 96px); display: flex; flex-direction: column; align-items: center; padding: 8px 16px; border: 4px double var(--red); border-radius: 12px; color: var(--red); background: color-mix(in srgb, var(--cab1) 80%, transparent); opacity: 0; transform: rotate(-12deg) scale(2.6); animation: stampSlam .45s 6.05s cubic-bezier(.5,0,.75,0) forwards, infoOut .4s ease-in 6.55s forwards; }
-.cb-stamp small { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; }
+.cb-stamp small { font: 600 9px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; }
 .cb-stamp b { font: 800 26px/1 var(--f-display); letter-spacing: .06em; }
-.cb-stamp span { font: 700 11px var(--f-mono); letter-spacing: .16em; }
+.cb-stamp span { font: 700 10px var(--f-mono); letter-spacing: .16em; }
 @media (max-width: 860px) {
   .cb-info { display: none; }
 }
@@ -1603,9 +1603,9 @@ html.loading .loader.leaving { animation: ldFade .5s ease-in forwards !important
 .gl-bottom .cp-fill { animation: growX 4s cubic-bezier(.65,0,.35,1) 1.7s forwards; }
 .gl-bottom .cp-plane { animation: cpFly 4s cubic-bezier(.65,0,.35,1) 1.7s forwards; }
 .gl-stamp { position: absolute; z-index: 3; left: calc(50% + 4vmin); top: calc(52% - 2vmin); display: flex; flex-direction: column; align-items: center; padding: 8px 16px; border: 4px double var(--red); border-radius: 12px; color: var(--red); background: color-mix(in srgb, var(--gl1) 82%, transparent); opacity: 0; transform: rotate(-12deg) scale(2.6); animation: stampSlam .45s 5.85s cubic-bezier(.5,0,.75,0) forwards, infoOut .35s ease-in 6.5s forwards; }
-.gl-stamp small { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; }
+.gl-stamp small { font: 600 9px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; }
 .gl-stamp b { font: 800 26px/1 var(--f-display); letter-spacing: .06em; }
-.gl-stamp span { font: 700 11px var(--f-mono); letter-spacing: .16em; }
+.gl-stamp span { font: 700 10px var(--f-mono); letter-spacing: .16em; }
 .loader .ld-skip { z-index: 4; animation: infoOut .4s ease-in 6.5s forwards; }
 @media (max-width: 640px) {
   .gl-status { font-size: 20px; }
@@ -2315,7 +2315,7 @@ html.loading .loader { animation: ldFade .5s ease-in 5.5s forwards !important; }
 .polaroid.in .pl-sticker { transform: scale(1) rotate(var(--sr)); }
 .pl-sticker.yrs { --sr: 12deg; right: -26px; top: 26px; width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6d77a, var(--gold) 55%, #b8862a); color: #1f2a22; box-shadow: 0 10px 18px -8px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,255,255,.35); transition-delay: 2.2s; line-height: 1; }
 .pl-sticker.yrs b { font: 800 26px var(--f-display); }
-.pl-sticker.yrs small { font: 700 11px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; margin-top: -10px; }
+.pl-sticker.yrs small { font: 700 10px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; margin-top: -10px; }
 .pl-sticker.flower { --sr: -14deg; left: -22px; bottom: 66px; width: 54px; height: 54px; border-radius: 50%; background: #fff; box-shadow: 0 8px 16px -8px rgba(0,0,0,.45); color: #fff; transition-delay: 2.45s; }
 .pl-sticker.flower svg { width: 40px; height: 40px; color: #f4f1e8; filter: drop-shadow(0 0 1px #6b8a55); animation: spin 18s linear infinite; }
 

@@ -9,3 +9,26 @@
 @media (max-width: 700px) {
   .rcm-glass, .sc-panel, .app, .dock, .cc { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 }
+
+/* ---------- batch 3: hero hierarchy, quieter surfaces ---------- */
+/* postcard: one script accent (the "by Lyn" signature); role line readable at a glance */
+.hx-card .hx-avail { background: none; border: 0; padding: 0; margin-top: 6px; font-weight: 700; }
+.hx-card .hx-sub { margin-top: 8px; font: 600 16px/1.35 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.hx-card .hx-tag { margin-top: 6px; font: italic 500 16px/1.35 var(--f-display); color: var(--ink-2); }
+.hx-card .hx-tag span { background: none; }
+.hx-card .ss-place { margin-top: 10px; font: 600 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.hx-card .ss-place::before { height: 1px; }
+.hx-card .ss-sub { max-width: 60ch; text-wrap: pretty; }
+
+/* departures board: a solid board with ruled rows instead of glass cards in glass */
+.ss .hx-dep { background: rgba(13, 18, 25, .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ss .hx-dep .dep-list { gap: 0; }
+.ss .hx-dep .dep-list a { background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .09); border-radius: 0; box-shadow: none; }
+.ss .hx-dep .dep-list li:last-child a { border-bottom: 0; }
+.ss .hx-dep .dep-list a:hover, .ss .hx-dep .dep-list a.on { background: rgba(255, 255, 255, .07); }
+
+/* recommendation cards: the section title already says it */
+.rcm-pill { display: none; }
+
+/* headings: no lonely last words */
+h1, h2, h3 { text-wrap: balance; }
