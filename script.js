@@ -57,7 +57,10 @@
       var T = window.THREE;
       // phones/in-app browsers get the same realistic globe, built lighter (no MSAA, fewer segments, capped pixel ratio)
       var LITE = root.classList.contains("lite");
-      var renderer = new T.WebGLRenderer({ canvas: cvs, antialias: !LITE, alpha: true, powerPreference: "high-performance" });
+      var renderer;
+      // some Android WebViews (e.g. in-app browsers) reject the high-performance request: retry with plain defaults
+      try { renderer = new T.WebGLRenderer({ canvas: cvs, antialias: !LITE, alpha: true, powerPreference: "high-performance" }); }
+      catch (e) { renderer = new T.WebGLRenderer({ canvas: cvs, alpha: true }); }
       renderer.setPixelRatio(Math.min(LITE ? 2 : 1.5, window.devicePixelRatio || 1));
       renderer.outputEncoding = T.sRGBEncoding;
       var scene = new T.Scene(), camera = new T.PerspectiveCamera(35, 1, .01, 100);
@@ -188,6 +191,36 @@
       var C = dark
         ? { o1: "#1d3a63", o2: "#0a1528", glow: "rgba(120,170,255,.22)", land: "#9fe0b0", rim: "rgba(170,210,255,.35)", route: "#ff6b5f", ghost: "rgba(255,255,255,.28)" }
         : { o1: "#e8f4ff", o2: "#9cc6ee", glow: "rgba(110,170,235,.28)", land: "#2f6b3a", rim: "rgba(255,255,255,.9)", route: "#d52b1e", ghost: "rgba(29,39,51,.28)" };
+      // no WebGL: the same Earth photo is mapped onto the sphere pixel by pixel at reduced resolution (~360 px across),
+      // then scaled up, with soft top-left lighting, limb darkening and an atmosphere glow. Dots stay as a last resort.
+      var tex = null, TW = 1024, TH = 512, fs = 1, buf = document.createElement("canvas"), bctx = buf.getContext("2d"), bimg = null, img = new Image();
+      img.onload = function () { try { var c = document.createElement("canvas"); c.width = TW; c.height = TH; var x = c.getContext("2d"); x.drawImage(img, 0, 0, TW, TH); tex = new Uint32Array(x.getImageData(0, 0, TW, TH).data.buffer); } catch (e) {} begin(); };
+      img.onerror = begin;
+      img.src = dark ? "assets/earth-night-2k.jpg" : "assets/earth-2k.jpg";
+      function radius0() { return cvs.width < cvs.height ? Math.min(cvs.width * .44, cvs.height * .25) : Math.min(cvs.width, cvs.height) * .3; }
+      function earth(cx, cy, R, lon0, lat0) {
+        // work is capped at ~300 px across, also while zooming in (the buffer is then upscaled more)
+        var k = Math.min(fs, 150 / R), bw = buf.width, bh = buf.height, r = R * k, bx = cx * k, by = cy * k;
+        var x0 = Math.max(0, Math.floor(bx - r)), x1 = Math.min(bw, Math.ceil(bx + r)), y0 = Math.max(0, Math.floor(by - r)), y1 = Math.min(bh, Math.ceil(by + r));
+        if (x1 <= x0 || y1 <= y0) return;
+        var out = new Uint32Array(bimg.data.buffer), a = -lon0 * D2R, cl = Math.cos(a), sl = Math.sin(a), cp = Math.cos(lat0 * D2R), sp = Math.sin(lat0 * D2R), ir = 1 / r;
+        var amb = dark ? .85 : .42, dif = dark ? .3 : .78;
+        for (var py = y0; py < y1; py++) {
+          var Y = (py + .5 - by) * ir, row = py * bw;
+          for (var px = x0; px < x1; px++) {
+            var X = (px + .5 - bx) * ir, q = 1 - X * X - Y * Y;
+            if (q <= 0) { out[row + px] = 0; continue; }
+            var Dz = Math.sqrt(q), x = Dz * cp + Y * sp, z = Dz * sp - Y * cp;
+            var tx = ((Math.atan2(-x * sl + X * cl, x * cl + X * sl) / 6.2832 + .5) * TW) | 0, ty = ((.5 - Math.asin(z > 1 ? 1 : z < -1 ? -1 : z) / 3.1416) * TH) | 0;
+            if (tx >= TW) tx = TW - 1; if (ty >= TH) ty = TH - 1;
+            var c = tex[ty * TW + tx], l = (amb + dif * Math.max(0, -.42 * X - .4 * Y + .81 * Dz)) * (.74 + .26 * Dz);
+            out[row + px] = 0xff000000 | Math.min(255, (c >> 16 & 255) * l) << 16 | Math.min(255, (c >> 8 & 255) * l) << 8 | Math.min(255, (c & 255) * l);
+          }
+        }
+        bctx.putImageData(bimg, 0, 0, x0, y0, x1 - x0, y1 - y0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(buf, x0, y0, x1 - x0, y1 - y0, x0 / k, y0 / k, (x1 - x0) / k, (y1 - y0) / k);
+      }
       function vec(lon, lat) { lon *= D2R; lat *= D2R; return [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)]; }
       function toLL(v) { return [Math.atan2(v[1], v[0]) / D2R, Math.asin(Math.max(-1, Math.min(1, v[2]))) / D2R]; }
       function slerp(a, b, t) { var d = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))), s = Math.sin(d); if (s < 1e-6) return a; var k1 = Math.sin((1 - t) * d) / s, k2 = Math.sin(t * d) / s; return [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2]; }
@@ -195,24 +228,32 @@
       var vM = vec(120.98, 14.6), vZ = vec(8.54, 47.37), startCam = vec(205, 5), dots = window.GLOBE_DOTS || [], pts = [];
       for (var i = 0; i < dots.length; i += 2) pts.push(vec(dots[i] / 10, dots[i + 1] / 10));
       var dpr = 1;
-      function size() { dpr = Math.min(2, window.devicePixelRatio || 1); cvs.width = Math.round(cvs.clientWidth * dpr); cvs.height = Math.round(cvs.clientHeight * dpr); }
+      function size() { dpr = Math.min(2, window.devicePixelRatio || 1); cvs.width = Math.round(cvs.clientWidth * dpr); cvs.height = Math.round(cvs.clientHeight * dpr); fs = Math.min(1, 300 / (2 * radius0())); buf.width = Math.ceil(cvs.width * fs); buf.height = Math.ceil(cvs.height * fs); bimg = bctx.createImageData(buf.width, buf.height); }
       size(); addEventListener("resize", size);
       function frame(now) {
         if (!root.classList.contains("loading")) return;
         var s = begun ? (now - t0) / 1000 * 1.2 : 0, tf = flightAt(s);
         var cam = s < FLY0 ? slerp(startCam, vM, ease(clamp(s / FLY0))) : slerp(vM, vZ, tf);
         var ll = toLL(cam), lon0 = ll[0], lat0 = ll[1] - 6;
-        var R = (cvs.width < cvs.height ? Math.min(cvs.width * .44, cvs.height * .25) : Math.min(cvs.width, cvs.height) * .3) * (.7 + .3 * (1 - Math.pow(1 - clamp(s / .9), 3))) * (1 + 6 * Math.pow(clamp((s - ZOOM0) / ZOOM), 2.2));
+        var R = radius0() * (.7 + .3 * (1 - Math.pow(1 - clamp(s / .9), 3))) * (1 + 6 * Math.pow(clamp((s - ZOOM0) / ZOOM), 2.2));
         var cx = cvs.width / 2, cy = cvs.height * .52;
         ctx.clearRect(0, 0, cvs.width, cvs.height);
         var o = ctx.createRadialGradient(cx - R * .35, cy - R * .35, R * .1, cx, cy, R); o.addColorStop(0, C.o1); o.addColorStop(1, C.o2);
-        ctx.fillStyle = o; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
-        ctx.fillStyle = C.land; var dsz = Math.max(1.7 * dpr, R / 105);
-        for (var k = 0; k < pts.length; k++) { var p = project(pts[k], lon0, lat0); if (p[2] <= .02) continue; ctx.globalAlpha = .25 + .75 * p[2]; var d = dsz * (.55 + .45 * p[2]); ctx.fillRect(cx + p[0] * R - d / 2, cy + p[1] * R - d / 2, d, d); }
-        ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.lineWidth = 2 * dpr; ctx.strokeStyle = C.rim; ctx.stroke();
-        ctx.strokeStyle = C.route; ctx.lineWidth = 3.5 * dpr; ctx.beginPath(); var first = true;
+        if (tex) {
+          var g = ctx.createRadialGradient(cx, cy, R * .97, cx, cy, R * 1.2); g.addColorStop(0, dark ? "rgba(120,170,255,.5)" : "rgba(90,160,240,.6)"); g.addColorStop(1, "rgba(120,170,255,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.2, 0, 6.283); ctx.fill();
+          earth(cx, cy, R, lon0, lat0);
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.lineWidth = 1.5 * dpr; ctx.strokeStyle = "rgba(160,205,255,.7)"; ctx.stroke();
+        } else {
+          ctx.fillStyle = o; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+          ctx.fillStyle = C.land; var dsz = Math.max(1.7 * dpr, R / 105);
+          for (var k = 0; k < pts.length; k++) { var p = project(pts[k], lon0, lat0); if (p[2] <= .02) continue; ctx.globalAlpha = .25 + .75 * p[2]; var d = dsz * (.55 + .45 * p[2]); ctx.fillRect(cx + p[0] * R - d / 2, cy + p[1] * R - d / 2, d, d); }
+          ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.lineWidth = 2 * dpr; ctx.strokeStyle = C.rim; ctx.stroke();
+        }
+        ctx.strokeStyle = tex ? "#ff6b5f" : C.route; ctx.lineWidth = 3.5 * dpr; ctx.beginPath(); var first = true;
         for (k = 0; k <= 80 * tf; k++) { var v = slerp(vM, vZ, k / 80), lift = 1 + .14 * Math.sin(Math.PI * k / 80), q = project(v, lon0, lat0); var X = cx + q[0] * R * lift, Y = cy + q[1] * R * lift; if (first) { ctx.moveTo(X, Y); first = false; } else ctx.lineTo(X, Y); }
         ctx.stroke();
+        if (tf > 0 && tf < 1 && !first) { ctx.beginPath(); ctx.arc(X, Y, 4.5 * dpr, 0, 6.283); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 2 * dpr; ctx.stroke(); }
         var pm = project(vM, lon0, lat0), pz = project(vZ, lon0, lat0);
         label(labM, (cx + pm[0] * R) / dpr, (cy + pm[1] * R) / dpr, pm[2] > 0 && s < ZOOM0);
         label(labZ, (cx + pz[0] * R) / dpr, (cy + pz[1] * R) / dpr, pz[2] > 0 && s > 1 && s < ZOOM0 + .3);
@@ -222,9 +263,16 @@
       raf = requestAnimationFrame(frame);
     }
 
-    var ok3D = false;
-    try { if (window.THREE && window.WebGLRenderingContext) { start3D(); ok3D = true; } } catch (e) { ok3D = false; }
-    if (!ok3D) { try { start2D(); } catch (e) {} begin(); }
+    var ok3D = false, why = "3d";
+    try { if (!window.THREE) why = "no-three"; else if (!window.WebGLRenderingContext) why = "no-webgl-api"; else { start3D(); ok3D = true; } } catch (e) { why = "webgl-fail: " + ((e && e.message) || e); }
+    if (!ok3D) {
+      // a half-initialised WebGL canvas can't give a 2D context: swap in a fresh one
+      var fresh = cvs.cloneNode(false); cvs.parentNode.replaceChild(fresh, cvs); cvs = fresh;
+      try { start2D(); } catch (e) { begin(); }
+    }
+    root.setAttribute("data-globe", ok3D ? "3d" : "2d " + why);
+    // add ?globe=why to the URL to see which renderer this browser got
+    if (/[?&]globe=why/.test(location.search)) { var dg = document.createElement("p"); dg.textContent = "globe: " + root.getAttribute("data-globe"); dg.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:9;font:12px monospace;background:#fff;color:#000;padding:4px 6px;border-radius:4px;max-width:90vw"; loader.appendChild(dg); }
   })();
 
   // 0b. Themes: Alpine (light) · Meadow · Night (dark), chosen from a small picker
