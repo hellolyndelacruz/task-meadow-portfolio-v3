@@ -150,10 +150,10 @@
   function bounds() {
     if (!G) measure(); var sr = vr(G.s), hr = vr(G.h);
     var w = G.w, h = G.hh, restL = hr.left + hr.width / 2 - w / 2, restT = hr.top + moveY + G.ot;
-    return { x0: sr.left + 12 - restL, x1: sr.right - 12 - (restL + w), y0: Math.max(sr.top + 60, 70) - restT, y1: Math.min(sr.bottom, window.innerHeight) - 16 - (restT + h) };
+    return { x0: sr.left + 12 - restL, x1: sr.right - 12 - (restL + w), y0: Math.min(0, Math.max(sr.top + 60, 70) - restT), y1: Math.max(0, Math.min(sr.bottom, window.innerHeight) - 16 - (restT + h)) }; // the walls never drag it above its resting spot
   }
   function fly(s, dt) {
-    if (s.drag || !rope || s !== S[0]) return;
+    if (s.drag || !rope || s !== S[0] || away()) return;
     // the lanyard pulls the badge home like elastic; walls of the section bounce it back
     var k = 6, c = 3.4;
     s.vx += (-s.x * k - s.vx * c) * dt; s.vy += (-s.y * k - s.vy * c + 260) * dt;
@@ -169,9 +169,16 @@
     s.v += (-(s.vx * .006) - s.a * .3) * dt * 30;
   }
   var run = false, prev = 0, visible = true;
+  // the badge belongs to About: once the section is mostly out of view it goes straight home (never mid-drag)
+  function home() {
+    S.forEach(function (s) { if (s.drag) return; s.x = s.y = s.vx = s.vy = 0; s.el.style.transform = "rotate(" + s.a.toFixed(2) + "deg)"; });
+    moveY = moveV = 0; if (mover) mover.style.transform = "";
+  }
+  function away() { if (!G || !sec) return false; var r = vr(G.s); return r.top > window.innerHeight * .55 || r.bottom < window.innerHeight * .2; }
   function tick(t) {
     var dt = Math.min(.033, (t - (prev || t)) / 1000); prev = t;
     if (!G || t - G.t > 600) measure();
+    if (away()) home();
     S.forEach(function (s) {
       if (!s.drag) { var rest = Math.sin(t / 1500 + s.ph) * 1.2; s.v += (-(s.a - rest) * 36 - s.v * 5) * dt; s.a += s.v * dt; }
       fly(s, dt || .016);
@@ -185,6 +192,6 @@
   }
   function wake() { if (!run) { run = true; prev = 0; requestAnimationFrame(tick); } }
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible) wake(); }); }).observe(ropeHost || badges[0]);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible) wake(); else home(); }); }).observe(ropeHost || badges[0]);
   } else wake();
 })();
