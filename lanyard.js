@@ -60,10 +60,20 @@
     var pts = []; for (var i = 0; i < 18; i++) pts.push({ x: 0, y: 0, ox: 0, oy: 0 });
     rope = { svg: svg, c: svg.querySelector("#rpC"), cl: svg.querySelector(".rp-cl"), fill: svg.querySelector(".rp-fill"), weave: svg.querySelector(".rp-weave"), shade: svg.querySelector(".rp-shade"), sheen: svg.querySelector(".rp-sheen"), st: svg.querySelectorAll(".rp-st"), edge: svg.querySelector(".rp-edge"), hw: svg.querySelector(".rp-hw"), g: svg.querySelector(".rp"), pts: pts, init: false };
   }
+  // geometry cache: layout is read at most every 600 ms (and on resize), never between per-frame style writes
+  var G = null, SX = window.scrollX, SY = window.scrollY;
+  // scroll position is captured in the scroll event (layout is clean there); reading it inside the frame would force a layout
+  window.addEventListener("scroll", function () { SX = window.scrollX; SY = window.scrollY; }, { passive: true });
+  function measure() {
+    SX = window.scrollX; SY = window.scrollY; var sx = SX, sy = SY, r = function (e) { if (!e) return null; var b = e.getBoundingClientRect(); return { l: b.left + sx, t: b.top + sy, w: b.width, h: b.height }; };
+    var el = S[0].el; G = { b: r(band), h: r(ropeHost), s: r(sec), w: el.offsetWidth, hh: el.offsetHeight, ot: el.offsetTop, mh: mover ? mover.offsetHeight : 0, t: performance.now() };
+  }
+  function vr(o) { var l = o.l - SX, t = o.t - SY; return { left: l, top: t, width: o.w, height: o.h, right: l + o.w, bottom: t + o.h }; }
+  window.addEventListener("resize", function () { G = null; }, { passive: true });
   function ends() {
-    var br = band.getBoundingClientRect(), hr = S[0].el.getBoundingClientRect(), host = ropeHost.getBoundingClientRect();
-    var sx = window.scrollX, sy = window.scrollY;
-    var bx = host.left + host.width / 2 + sx + S[0].x, by = host.top + moveY + S[0].el.offsetTop - 10 + sy + S[0].y;
+    if (!G) measure(); var br = vr(G.b), host = vr(G.h);
+    var sx = SX, sy = SY;
+    var bx = host.left + host.width / 2 + sx + S[0].x, by = host.top + moveY + G.ot - 10 + sy + S[0].y;
     var cx = br.left + br.width / 2 + sx, cy = br.top + br.height / 2 + sy;
     var ax = bx - 30, ay = cy + (ax - cx) * Math.tan(-3.2 * Math.PI / 180);
     return { ax: ax, ay: ay, bx: bx, by: by };
@@ -127,7 +137,7 @@
   function follow(dt) {
     if (!mover) return;
     if (!rope) { if (moveY) { moveY = 0; mover.style.transform = ""; } return; }
-    var hr = ropeHost.getBoundingClientRect(), room = Math.max(0, hr.height - mover.offsetHeight - 10);
+    if (!G) measure(); var hr = vr(G.h), room = Math.max(0, hr.height - G.mh - 10);
     var target = Math.max(0, Math.min(room, 110 - hr.top));
     var k = 60, c = 2 * Math.sqrt(k) * .75;
     moveV += ((target - moveY) * k - moveV * c) * dt; moveY += moveV * dt;
@@ -138,8 +148,8 @@
   // where the badge may fly: the whole About section, measured from its resting spot
   var sec = ropeHost && ropeHost.closest("section");
   function bounds() {
-    var s0 = S[0], el = s0.el, sr = sec.getBoundingClientRect(), hr = ropeHost.getBoundingClientRect();
-    var w = el.offsetWidth, h = el.offsetHeight, restL = hr.left + hr.width / 2 - w / 2, restT = hr.top + moveY + el.offsetTop;
+    if (!G) measure(); var sr = vr(G.s), hr = vr(G.h);
+    var w = G.w, h = G.hh, restL = hr.left + hr.width / 2 - w / 2, restT = hr.top + moveY + G.ot;
     return { x0: sr.left + 12 - restL, x1: sr.right - 12 - (restL + w), y0: Math.max(sr.top + 60, 70) - restT, y1: Math.min(sr.bottom, window.innerHeight) - 16 - (restT + h) };
   }
   function fly(s, dt) {
@@ -161,6 +171,7 @@
   var run = false, prev = 0, visible = true;
   function tick(t) {
     var dt = Math.min(.033, (t - (prev || t)) / 1000); prev = t;
+    if (!G || t - G.t > 600) measure();
     S.forEach(function (s) {
       if (!s.drag) { var rest = Math.sin(t / 1500 + s.ph) * 1.2; s.v += (-(s.a - rest) * 36 - s.v * 5) * dt; s.a += s.v * dt; }
       fly(s, dt || .016);

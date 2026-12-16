@@ -6,18 +6,20 @@
 .tg { position: relative; margin: 0 auto 10px; text-align: center; animation: tgIn .9s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes tgIn { from { opacity: 0; transform: scale(.86); } }
 /* the stage bleeds to the page edges so the ribbon can travel through it */
-.tg-stage { position: relative; height: 440px; width: 100vw; margin-left: calc(50% - 50vw); cursor: grab; }
+.tg-stage { position: relative; height: 390px; width: 100vw; margin-left: calc(50% - 50vw); cursor: grab; }
 .tg-stage.on-tool { cursor: pointer; }
 .tg-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tg.nogl .tg-stage { display: none; }
 
 .tg-open, .tg-back { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5);
-  font: 700 15px var(--f-display, inherit); color: #fff; background: rgba(14, 20, 28, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
+  font: 700 15px var(--f-display, inherit); color: #fff; background: rgba(14, 20, 28, .82); cursor: pointer;
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); transition: background .3s, transform .3s; }
-.tg-open { margin-top: -18px; }
-.tg-open:hover, .tg-back:hover { background: rgba(14, 20, 28, .75); transform: translateY(-2px); }
+.tg-open { margin-top: -6px; padding: 13px 26px; background: #fbf8f2; color: #1d2833; border-color: #fbf8f2; font-size: 16px; }
+.tg-open:hover { background: #fff; }
+.tg-open:focus-visible, .tg-back:focus-visible { outline: 3px solid #f3d9a4; outline-offset: 3px; }
+.tg-back:hover { background: rgba(14, 20, 28, .92); transform: translateY(-2px); }
 .tg-open i { font-size: 18px; }
-.tg-hint { min-height: 1.4em; margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+.tg-hint { min-height: 1.4em; margin: 12px 0 0; font-size: 15px; font-weight: 700; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
 
 /* globe leaves, tablet takes its place */
 .tg-stage, .tg-open, .tg-hint { transition: opacity .6s ease, filter .6s ease, transform .6s cubic-bezier(.5, 0, .75, 0); }
@@ -37,7 +39,7 @@
 #tools { overflow-x: clip; }
 
 @media (max-width: 760px) {
-  .tg-stage { height: 440px; }
+  .tg-stage { height: 340px; }
 }
 
 /* =====================================================================
@@ -76,7 +78,7 @@
 
 /* ---------- hi-tech reel: dark band behind the neon film, a warp portal in the tablet, scan line ---------- */
 .tg-stage::before { content: ""; position: absolute; left: 0; right: 0; top: 18%; bottom: 18%; pointer-events: none;
-  background: radial-gradient(60% 70% at 50% 50%, rgba(6, 12, 24, .55), rgba(6, 12, 24, .2) 60%, transparent 80%); filter: blur(6px); }
+  background: radial-gradient(60% 70% at 50% 50%, rgba(6, 12, 24, .5), rgba(6, 12, 24, .18) 60%, transparent 82%); }
 #tools .ks-panel { position: relative; overflow: hidden; }
 .tg-warp { position: absolute; z-index: 4; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
   background:
@@ -92,3 +94,19 @@
 .tg.feeding .tg-stage::before { display: none; }
 
 .ks-grid.feed-wait .ks-tile.landed { opacity: 1; }
+
+/* lightweight reel for phones / no WebGL: a CSS film strip from the same tiles, paused off screen */
+.tg-strip { position: relative; width: 100vw; margin: 6px 0 18px calc(50% - 50vw); overflow: hidden; padding: 16px 0; background: #14171d;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 10px, transparent 10px 22px), repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 10px, transparent 10px 22px);
+  background-size: 100% 6px, 100% 6px; background-position: 0 4px, 0 calc(100% - 4px); background-repeat: no-repeat; transform: rotate(-2deg); box-shadow: 0 18px 30px -18px rgba(0,0,0,.7); cursor: pointer; }
+.tg-run { display: flex; width: max-content; animation: tgRun 90s linear infinite; }
+.tg-cell { display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px; border-left: 1px solid rgba(255,255,255,.08); color: #fff; white-space: nowrap; }
+.tg-cell b { font: 700 15px var(--f-body, inherit); }
+.tg-ci { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--c); color: #fff; font-size: 18px; overflow: hidden; }
+.tg-ci svg { width: 20px; height: 20px; fill: currentColor; }
+.tg-ci img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes tgRun { to { transform: translateX(-50%); } }
+#tools.offscreen .tg-run, html.tab-hidden .tg-run { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .tg-run { animation-duration: 240s; } }
+html.lite #tools .tg-open { background: #fbf8f2; color: #1d2833; }
+.tg-open { margin-top: -34px; }

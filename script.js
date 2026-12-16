@@ -319,16 +319,17 @@
 
   // 3. Train progress rail + nav state (one update per frame, transforms only)
   var fill = $("railFill"), train = $("railTrain"), nav = $("nav"), ticking = false, maxScroll = 1, scrolled = null;
-  function measure() { maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
+  function measure() { maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); vw = innerWidth; curY = scrollY; }
+  var curY = 0, vw = innerWidth;
   function paint() {
     ticking = false;
-    var p = Math.min(1, Math.max(0, scrollY / maxScroll));
+    var p = Math.min(1, Math.max(0, curY / maxScroll));
     fill.style.transform = "scaleX(" + p + ")";
-    train.style.transform = "translateX(" + (p * (innerWidth - 20) + 10) + "px) translateX(-50%)";
-    var s = scrollY > 30;
+    train.style.transform = "translateX(" + (p * (vw - 20) + 10) + "px) translateX(-50%)";
+    var s = curY > 30;
     if (s !== scrolled) { scrolled = s; nav.classList.toggle("scrolled", s); }
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  function onScroll() { curY = scrollY; if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", function () { measure(); onScroll(); });
   addEventListener("load", function () { measure(); onScroll(); });
@@ -394,7 +395,7 @@
         var to = +b.getAttribute("data-to"), suf = b.getAttribute("data-suffix") || "";
         setTimeout(function () {
           var t0 = performance.now();
-          (function f(t) { var k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(f); })(t0);
+          (function f(t) { var k = Math.max(0, Math.min(1, (t - t0) / 1100)); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(f); })(t0);
         }, 4700 + i * 150);
       });
     }
@@ -419,11 +420,15 @@
     var title = $("ksTitle"), kicker = $("ksKicker"), count = $("ksCount"), finger = $("ksFinger"), prog = $("ksProg"), clock = $("ksClock");
     function tick() { try { clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Zurich" }) + " ZRH"; } catch (e) {} }
     tick(); setInterval(tick, 30000);
-    var current = 0, num = 26, head = document.querySelector(".ks-panel-head"), ease = "cubic-bezier(.2,.8,.2,1)";
+    // counts come from the tiles themselves, so the desk, its pockets, the total and the reel never disagree
+    cats.forEach(function (c) { var f = c.dataset.f, em = c.querySelector("em"); if (em) em.textContent = f === "all" ? tiles.length : tiles.filter(function (t) { return t.dataset.cat === f; }).length; });
+    [].forEach.call(document.querySelectorAll("[data-tool-total]"), function (el) { el.textContent = tiles.length; });
+    if (count) count.textContent = tiles.length;
+    var current = 0, num = tiles.length, head = document.querySelector(".ks-panel-head"), ease = "cubic-bezier(.2,.8,.2,1)";
     var anim = function (el, frames, ms) { if (el && el.animate) el.animate(frames, { duration: ms, easing: ease }); };
     function countTo(n) {
       var from = num, t0 = performance.now(); num = n;
-      (function f(t) { var k = Math.min(1, (t - t0) / 450); count.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+      (function f(t) { var k = Math.max(0, Math.min(1, (t - t0) / 450)); count.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
     }
     // No tiles are hidden or moved in the layout: a category only flips classes, and CSS
     // lifts the matching tiles forward in 3D (transform + opacity, composited on the GPU).
@@ -665,9 +670,9 @@
   (function () {
     var nav = document.getElementById("links"), pill = nav && nav.querySelector(".nl-pill");
     if (!pill) return;
-    var cur = null;
+    var cur = null, narrow = window.matchMedia("(max-width: 980px)");
     function place(a) {
-      if (!a || window.innerWidth <= 980) { pill.style.opacity = 0; return; }
+      if (!a || narrow.matches) { pill.style.opacity = 0; return; }
       pill.style.opacity = 1;
       pill.style.width = a.offsetWidth + "px";
       pill.style.transform = "translateX(" + a.offsetLeft + "px)";

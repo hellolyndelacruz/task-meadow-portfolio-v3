@@ -138,9 +138,20 @@
   });
 
   var LITE = document.documentElement.classList.contains("lite");
+  // reduced motion: the reel holds still (hover still names each tool); its last frame is kept on screen
+  var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (LITE && hint) hint.textContent = "Tap to open every tool I use, sorted by pocket.";
   var gl = !LITE && cv && (cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true }) || cv.getContext("experimental-webgl"));
-  if (!gl) { box.classList.add("nogl"); return; }
+  if (!gl) {
+    // phones and low-power devices: the same reel as a light CSS film strip, built from the Tool Desk tiles
+    box.classList.add("nogl");
+    var strip = document.createElement("div"); strip.className = "tg-strip"; strip.setAttribute("aria-hidden", "true");
+    var cells = tiles.map(function (t) { return '<span class="tg-cell" style="--c:' + (t.style.getPropertyValue("--c") || "#333") + '"><span class="tg-ci">' + t.querySelector(".kt-ico").innerHTML + '</span><b>' + t.querySelector(".kt-txt b").textContent + "</b></span>"; }).join("");
+    strip.innerHTML = '<div class="tg-run">' + cells + cells + "</div>";
+    strip.addEventListener("click", function () { desk(null); });
+    box.insertBefore(strip, btn);
+    return;
+  }
 
   // ---------- matrices (column-major) ----------
   // ---------- matrices (column-major) ----------
@@ -251,19 +262,27 @@
         // words
         var name = t.querySelector(".kt-txt b").textContent;
         var pocket = ((document.querySelector('.ks-cat[data-f="' + t.dataset.cat + '"] b') || {}).textContent || "").toUpperCase();
-        c.fillStyle = "#fff"; c.textBaseline = "alphabetic"; c.font = "700 31px " + nameFont;
-        var maxW = CW - 128 - 14; while (c.measureText(name).width > maxW && name.length > 4) name = name.slice(0, -2).trim() + "…";
-        c.fillText(name, x + 116, y + 72);
-        c.fillStyle = "rgba(255,255,255,.62)"; c.font = "700 16px " + nameFont;
-        c.fillText(pocket.split("").join(String.fromCharCode(8202)), x + 117, y + 100);
+        // the full name, never truncated: shrink to fit, or set it on two lines
+        c.fillStyle = "#fff"; c.textBaseline = "alphabetic";
+        var maxW = CW - 116 - 12, fs = 32, lines = [name];
+        c.font = "700 " + fs + "px " + nameFont;
+        while (c.measureText(name).width > maxW && fs > 25) { fs -= 1; c.font = "700 " + fs + "px " + nameFont; }
+        if (c.measureText(name).width > maxW && name.indexOf(" ") > 0) {
+          var cut = name.lastIndexOf(" "); lines = [name.slice(0, cut), name.slice(cut + 1)]; fs = 26; c.font = "700 26px " + nameFont;
+          while ((c.measureText(lines[0]).width > maxW || c.measureText(lines[1]).width > maxW) && fs > 20) { fs -= 1; c.font = "700 " + fs + "px " + nameFont; }
+        }
+        if (lines.length > 1) { c.fillText(lines[0], x + 116, y + 58); c.fillText(lines[1], x + 116, y + 58 + fs + 2); }
+        else c.fillText(name, x + 116, y + 72);
+        c.fillStyle = "rgba(255,255,255,.72)"; c.font = "700 15px " + nameFont;
+        c.fillText(pocket.split("").join(String.fromCharCode(8202)), x + 117, y + (lines.length > 1 ? 112 : 102));
       });
-      atlas = texFrom(ac, function () { atlasReady = 1; });
+      atlas = texFrom(ac, function () { atlasReady = 1; start(); });
     });
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(buildAtlas);
 
   // ---------- the ribbon path ----------
-  var M = 420, HW = 33, CELLW = HW * 2 * CW / CH; // world width of one tool on the ribbon
+  var M = 420, HW = 38, CELLW = HW * 2 * CW / CH; // world width of one tool on the ribbon
   var rbuf = gl.createBuffer(), ridx = gl.createBuffer(), data = new Float32Array((M + 1) * 2 * 9), idx = [];
   for (var q = 0; q < M; q++) { var v0 = q * 2; idx.push(v0, v0 + 1, v0 + 2, v0 + 2, v0 + 1, v0 + 3); }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ridx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
@@ -301,7 +320,7 @@
     var sw = q * q, x = r * Math.cos(th) + Math.sin(time * 1.1 + q * 2.6) * 26 * sw, z = r * Math.sin(th) + Math.cos(time * .9 + q * 2.2) * 18 * sw, y = spH * (.5 - q);
     o[0] = tx + x; o[1] = ty + y * CT - z * ST; o[2] = y * ST + z * CT;
   }
-  var flow = 0, speed = .32, fitNow = 1, drainNow = 0;
+  var flow = 0, speed = RM ? 0 : .2, fitNow = 1, drainNow = 0;
   function buildRibbon(time) {
     var A = [0, 0, 0], F = [0, 0, 0];
     var km = kmNow, shift = drainNow;
@@ -351,20 +370,20 @@
   }
 
   // ---------- render loop ----------
-  var W = 0, H = 0, DPR = 1, live = false, running = false, last = 0;
+  var W = 0, H = 0, DPR = 1, live = false, running = false, last = 0, lastDraw = 0;
   var mx = 0, my = 0, tmx = 0, tmy = 0, px = -1, py = -1, MVP = null, MV = null, PR = null;
   function size() {
     DPR = Math.min(window.devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   }
-  function loc(p, n) { return gl.getAttribLocation(p, n); }
-  function uni(p, n) { return gl.getUniformLocation(p, n); }
+  function loc(p, n) { var m = p.__l || (p.__l = {}); return n in m ? m[n] : (m[n] = gl.getAttribLocation(p, n)); }
+  function uni(p, n) { var m = p.__u || (p.__u = {}); return n in m ? m[n] : (m[n] = gl.getUniformLocation(p, n)); }
   function frame(now) {
     if (!(live || feeding)) { running = false; return; }
     var dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
-    var time = now / 1000;
+    var time = RM && !feeding ? 8 : now / 1000; // reduced motion: one fixed, readable pose
     if (feeding) feedT += dt;
-    var want = feeding ? 1.2 : hoverTool >= 0 ? .04 : .3; speed += (want - speed) * Math.min(1, dt * 4);
+    var want = feeding ? 1.2 : hoverTool >= 0 ? .04 : RM ? 0 : .2; speed += (want - speed) * Math.min(1, dt * 4);
     var pb = clamp((feedT - PA) / PB);
     if (feeding && feedT >= PA) { if (flowB0 === null) flowB0 = flow; flow = flowB0 + (N + .2) * ease(pb); }
     else flow += speed * dt;
@@ -427,6 +446,7 @@
   holder.addEventListener("pointermove", function (e) {
     var b = cv.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top;
     tmx = (px / W - .5) * 2; tmy = (py / H - .5) * 2;
+    start();
   });
   holder.addEventListener("pointerleave", function () { px = py = -1; tmx = tmy = 0; hoverTool = -1; holder.classList.remove("on-tool"); if (hint) hint.textContent = HINT0; });
   holder.addEventListener("click", function () { if (hoverTool >= 0) desk(tiles[hoverTool]); });

@@ -100,7 +100,7 @@
       under.classList.add("pg-under");
       var C = [W, H], E = [-W * 1.1, -H * .35], D = 1150, t0 = performance.now();
       function frame(now) {
-        var k = Math.min(1, (now - t0) / D);
+        var k = Math.max(0, Math.min(1, (now - t0) / D));
         var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;   // easeInOutCubic
         if (backwards) e = 1 - e;
         // the corner travels toward the top-left with a slight upward lift

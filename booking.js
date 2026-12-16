@@ -69,9 +69,13 @@
     [].forEach.call(cells, function (el, i) {
       var n = 0, max = 3 + i;
       (function step() {
-        el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
-        el.firstChild.textContent = ++n >= max ? word[i] : A[Math.floor(Math.random() * A.length)].toLowerCase();
-        if (n < max) setTimeout(step, 420);
+        // restart the flip on the next frame instead of forcing a synchronous reflow per letter
+        el.classList.remove("flip");
+        requestAnimationFrame(function () {
+          el.classList.add("flip");
+          el.firstChild.textContent = ++n >= max ? word[i] : A[Math.floor(Math.random() * A.length)].toLowerCase();
+          if (n < max) setTimeout(step, 420);
+        });
       })();
     });
   }

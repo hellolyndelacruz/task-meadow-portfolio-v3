@@ -73,7 +73,7 @@
     function show(k, label) {
       if (k === shown && !label) return; shown = k;
       var d = data[k] || {};
-      panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+      panel.classList.remove("swap"); requestAnimationFrame(function () { panel.classList.add("swap"); });
       pK.textContent = label || (k === last ? "Summit · next peak" : k === 0 ? "Trailhead · camp 1" : "Camp " + (k + 1) + " of " + (last + 1));
       pRole.textContent = d.role || ""; pOrg.textContent = (d.org || "") + (d.dates ? " · " + d.dates : "");
       pDur.innerHTML = '<i class="fa-regular fa-clock"></i> ' + (d.dur || "");
@@ -94,7 +94,7 @@
       var from = pos, t0 = performance.now();
       hiker.classList.add("walking");
       (function f(t) {
-        var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        var k = Math.max(0, Math.min(1, (t - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         pos = from + (to - from) * e; put(pos); show(reach(pos));
         if (k < 1) raf = requestAnimationFrame(f);
         else { hiker.classList.remove("walking"); if (done) done(); }

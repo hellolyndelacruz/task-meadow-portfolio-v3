@@ -75,10 +75,10 @@
   }
 
   var heroOn = false, hero = document.getElementById("seasonStage");
-  if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; if (heroOn) ctx.clearRect(0, 0, W, H); }).observe(hero);
+  if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; if (heroOn) ctx.clearRect(0, 0, W, H); else if (mode && !raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }).observe(hero);
   function frame(now) {
+    if (heroOn) { raf = 0; last = 0; return; } // the hero has its own scene; sleep until it scrolls away
     raf = requestAnimationFrame(frame);
-    if (heroOn) { last = 0; return; }
     var dt = Math.min((now - (last || now)) / 1000, .05); last = now;
     var t = now / 1000;
     ctx.clearRect(0, 0, W, H);

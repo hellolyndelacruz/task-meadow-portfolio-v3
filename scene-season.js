@@ -89,11 +89,20 @@
     if (!running && !calm && visible) { running = true; requestAnimationFrame(tick); }
     if (calm) draw();
   }
+  // sprites: each crystal size and each glow colour is drawn once, then stamped with drawImage (no per-frame paths or gradients)
+  var SPR = {};
+  function sprite(key, half, paint) {
+    var c = SPR[key]; if (c) return c;
+    c = document.createElement("canvas"); var px = Math.ceil(half * 2 * DPR) + 2; c.width = c.height = px;
+    var g = c.getContext("2d"); g.setTransform(DPR, 0, 0, DPR, px / 2, px / 2); paint(g); c.half = px / 2 / DPR; return (SPR[key] = c);
+  }
   function drawOne(p, t) {
     var a = p.life === Infinity ? 1 : Math.min(1, p.life / 60);
     if (p.k === "snow" && p.cr) {
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = (.6 + .4 * Math.min(1, p.z)) * a;
-      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.lineCap = "round"; crystal(ctx, p.r); ctx.restore();
+      var rk = Math.round(p.r * 2) / 2, sp = sprite("c" + rk + "@" + DPR, rk + 2, function (g) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.lineCap = "round"; crystal(g, rk); });
+      var co = Math.cos(p.rot) * DPR, si = Math.sin(p.rot) * DPR;
+      ctx.globalAlpha = (.6 + .4 * Math.min(1, p.z)) * a;
+      ctx.setTransform(co, si, -si, co, p.x * DPR, p.y * DPR); ctx.drawImage(sp, -sp.half, -sp.half, sp.half * 2, sp.half * 2); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       return;
     }
     if (p.k === "snow") {
@@ -104,10 +113,8 @@
     if (p.k === "pollen" || p.k === "fly") {
       var glow = p.k === "fly" ? .55 + .45 * Math.sin(t / 380 + p.ph * 3) : .7 + .3 * Math.sin(t / 700 + p.ph);
       var R = p.r * (p.k === "fly" ? 5 : 3.2);
-      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
-      var col = p.k === "fly" ? "255,236,140" : "255,244,200";
-      g.addColorStop(0, "rgba(" + col + "," + glow * a + ")"); g.addColorStop(.35, "rgba(" + col + "," + .35 * glow * a + ")"); g.addColorStop(1, "rgba(" + col + ",0)");
-      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 6.283); ctx.fill();
+      var col = p.k === "fly" ? "255,236,140" : "255,244,200", gs = sprite(p.k + "@" + DPR, 16, function (g) { var gr = g.createRadialGradient(0, 0, 0, 0, 0, 16); gr.addColorStop(0, "rgba(" + col + ",1)"); gr.addColorStop(.35, "rgba(" + col + ",.35)"); gr.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 16, 0, 6.283); g.fill(); });
+      ctx.globalAlpha = glow * a; ctx.drawImage(gs, p.x - R * gs.half / 16, p.y - R * gs.half / 16, R * gs.half / 8, R * gs.half / 8);
       return;
     }
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);

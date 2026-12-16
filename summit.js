@@ -26,7 +26,7 @@
     placeFlag(); hiker.style.opacity = 1;
     var t0 = performance.now(), D = 2400;
     (function f(t) {
-      var p = Math.min(1, (t - t0) / D);
+      var p = Math.max(0, Math.min(1, (t - t0) / D));
       k = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       placeHiker();
       hiker.style.marginTop = (-24 - Math.abs(Math.sin(p * Math.PI * 8)) * 3).toFixed(1) + "px";
