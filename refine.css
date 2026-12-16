@@ -1,2 +1,11 @@
 /* design-refine: overrides loaded last; delete this file + its <link> to roll back */
 .brand .cbk-av::after { display: none; } /* header avatar: no status dot */
+
+/* motion: honour the OS "reduce motion" setting everywhere (JS effects already check it) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* phones: lighter background blur on the heaviest glass panels */
+@media (max-width: 700px) {
+  .rcm-glass, .sc-panel, .app, .dock, .cc { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+}

@@ -11,10 +11,10 @@
   var root = document.documentElement;
   var INFO = {
     spring: { word: "spring", place: "Lauterbrunnen in bloom", img: "assets/swiss/season-spring.jpg" },
-    summer: { word: "summer", place: "Oeschinensee in the sun", img: "assets/swiss/season-summer.jpg" },
-    autumn: { word: "autumn", place: "Lavaux in gold", img: "assets/swiss/season-autumn.jpg" },
-    winter: { word: "winter", place: "Grindelwald under snow", img: "assets/swiss/season-winter.jpg" },
-    dark: { word: "starlight", place: "Lucerne at night", img: "assets/swiss/season-night.jpg" }
+    summer: { word: "summer", place: "Oeschinensee in the sun", img: "assets/swiss/season-summer.webp" },
+    autumn: { word: "autumn", place: "Lavaux in gold", img: "assets/swiss/season-autumn.webp" },
+    winter: { word: "winter", place: "Grindelwald under snow", img: "assets/swiss/season-winter.webp" },
+    dark: { word: "starlight", place: "Lucerne at night", img: "assets/swiss/season-night.webp" }
   };
   function cur() { var t = root.getAttribute("data-theme"); return INFO[t] ? t : "spring"; }
   var calm = false; // animations always play (site owner)

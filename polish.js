@@ -17,7 +17,7 @@
     var to = +b.getAttribute("data-count"), suf = b.getAttribute("data-suffix") || "";
     setTimeout(function () {
       var t0 = performance.now();
-      (function f(t) { var k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(f); })(t0);
+      (function f(t) { var k = Math.max(0, Math.min(1, (t - t0) / 1200)); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(f); })(t0);
     }, delay || 0);
   }
 

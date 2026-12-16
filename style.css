@@ -1621,7 +1621,7 @@ html.loading .loader.leaving { animation: ldFade .5s ease-in forwards !important
 [data-theme="dark"] .setup { background: linear-gradient(180deg, #2a2230 0 62%, #221b28 62% 100%); }
 .st-window { position: absolute; left: 6%; right: 6%; top: 22px; height: 52%; border-radius: 20px; overflow: hidden; border: 10px solid #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05), 0 10px 30px -18px rgba(0,0,0,.3); }
 [data-theme="dark"] .st-window { border-color: #3a3042; }
-.st-view { position: absolute; inset: -6%; background: url("assets/swiss/lucerne.jpg") center 40% / cover; animation: viewDrift 24s ease-in-out infinite alternate; }
+.st-view { position: absolute; inset: -6%; background: url("assets/swiss/lucerne.webp") center 40% / cover; animation: viewDrift 24s ease-in-out infinite alternate; }
 .st-window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(50% - 4px), #fff calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)), linear-gradient(rgba(255,240,245,.15), rgba(255,240,245,.35)); }
 [data-theme="dark"] .st-window::after { background: linear-gradient(90deg, transparent calc(50% - 4px), #3a3042 calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)), linear-gradient(rgba(10,10,30,.35), rgba(10,10,30,.55)); }
 @keyframes viewDrift { to { transform: scale(1.08) translateX(-2%); } }

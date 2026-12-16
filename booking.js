@@ -81,7 +81,7 @@
     if (still) return;
     [].forEach.call(card.querySelectorAll("[data-count]"), function (b) {
       var n = +b.dataset.count, s = b.dataset.suf || "", t0 = performance.now();
-      (function f(t) { var p = Math.min(1, (t - t0) / 1300); p = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(n * p) + s; if (p < 1) requestAnimationFrame(f); })(t0);
+      (function f(t) { var p = Math.max(0, Math.min(1, (t - t0) / 1300)); p = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(n * p) + s; if (p < 1) requestAnimationFrame(f); })(t0);
     });
   }
   function go() { setTimeout(scramble, 250); count(); }
