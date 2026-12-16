@@ -55,19 +55,21 @@
     // ---------- 3D (WebGL + 4K Earth texture) ----------
     function start3D() {
       var T = window.THREE;
-      var renderer = new T.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+      // phones/in-app browsers get the same realistic globe, built lighter (no MSAA, fewer segments, capped pixel ratio)
+      var LITE = root.classList.contains("lite");
+      var renderer = new T.WebGLRenderer({ canvas: cvs, antialias: !LITE, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(LITE ? 2 : 1.5, window.devicePixelRatio || 1));
       renderer.outputEncoding = T.sRGBEncoding;
       var scene = new T.Scene(), camera = new T.PerspectiveCamera(35, 1, .01, 100);
       var globe = new T.Group(); globe.rotation.order = "XYZ"; scene.add(globe);
       function ll2v(lon, lat, r) { var phi = (90 - lat) * D2R, th = (lon + 180) * D2R; return new T.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th)); }
       // Earth
       var tex = new T.TextureLoader().load(dark ? "assets/earth-night-2k.jpg" : "assets/earth-2k.jpg", function () { mat.color.set(0xffffff); mat.needsUpdate = true; if (renderer.initTexture) renderer.initTexture(tex); requestAnimationFrame(function () { requestAnimationFrame(begin); }); }, undefined, begin);
-      tex.encoding = T.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tex.encoding = T.sRGBEncoding; tex.anisotropy = Math.min(LITE ? 4 : 16, renderer.capabilities.getMaxAnisotropy());
       var mat = new T.MeshPhongMaterial({ map: tex, color: dark ? 0x1a2c4a : 0x5d8fc6, shininess: dark ? 4 : 28, specular: new T.Color(dark ? 0x111111 : 0x0c1218) });
-      globe.add(new T.Mesh(new T.SphereGeometry(1, 128, 128), mat));
+      globe.add(new T.Mesh(new T.SphereGeometry(1, LITE ? 72 : 128, LITE ? 72 : 128), mat));
       // atmosphere glow
-      var atm = new T.Mesh(new T.SphereGeometry(1.14, 64, 64), new T.ShaderMaterial({
+      var atm = new T.Mesh(new T.SphereGeometry(1.14, LITE ? 40 : 64, LITE ? 40 : 64), new T.ShaderMaterial({
         uniforms: { c: { value: new T.Color(dark ? 0x4f8dff : 0x4f97e8) } },
         vertexShader: "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
         fragmentShader: "uniform vec3 c; varying vec3 vN; void main(){ float i = pow(0.66 - dot(vN, vec3(0.0, 0.0, 1.0)), 3.2); gl_FragColor = vec4(c, 1.0) * i * " + (dark ? "1.1" : "0.75") + "; }",
@@ -124,7 +126,9 @@
       function size() {
         W = cvs.clientWidth; H = cvs.clientHeight;
         renderer.setSize(W, H, false); camera.aspect = W / H;
-        CAMZ = 2 / (.62 * .6306 * Math.min(1, camera.aspect));
+        // portrait screens: the globe fills ~88% of the width (capped by height) instead of leaving empty bands
+        var fr = camera.aspect < 1 ? Math.min(.88 * camera.aspect, .5) : .62;
+        CAMZ = 2 / (fr * .6306);
         camera.updateProjectionMatrix();
       }
       size(); addEventListener("resize", size);
@@ -198,7 +202,7 @@
         var s = begun ? (now - t0) / 1000 * 1.2 : 0, tf = flightAt(s);
         var cam = s < FLY0 ? slerp(startCam, vM, ease(clamp(s / FLY0))) : slerp(vM, vZ, tf);
         var ll = toLL(cam), lon0 = ll[0], lat0 = ll[1] - 6;
-        var R = Math.min(cvs.width, cvs.height) * .3 * (.7 + .3 * (1 - Math.pow(1 - clamp(s / .9), 3))) * (1 + 6 * Math.pow(clamp((s - ZOOM0) / ZOOM), 2.2));
+        var R = (cvs.width < cvs.height ? Math.min(cvs.width * .44, cvs.height * .25) : Math.min(cvs.width, cvs.height) * .3) * (.7 + .3 * (1 - Math.pow(1 - clamp(s / .9), 3))) * (1 + 6 * Math.pow(clamp((s - ZOOM0) / ZOOM), 2.2));
         var cx = cvs.width / 2, cy = cvs.height * .52;
         ctx.clearRect(0, 0, cvs.width, cvs.height);
         var o = ctx.createRadialGradient(cx - R * .35, cy - R * .35, R * .1, cx, cy, R); o.addColorStop(0, C.o1); o.addColorStop(1, C.o2);
@@ -219,7 +223,7 @@
     }
 
     var ok3D = false;
-    try { if (window.THREE && window.WebGLRenderingContext && !document.documentElement.classList.contains("lite")) { start3D(); ok3D = true; } } catch (e) { ok3D = false; }
+    try { if (window.THREE && window.WebGLRenderingContext) { start3D(); ok3D = true; } } catch (e) { ok3D = false; }
     if (!ok3D) { try { start2D(); } catch (e) {} begin(); }
   })();
 
