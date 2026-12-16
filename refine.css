@@ -1,0 +1,2 @@
+/* design-refine: overrides loaded last; delete this file + its <link> to roll back */
+.brand .cbk-av::after { display: none; } /* header avatar: no status dot */

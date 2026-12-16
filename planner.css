@@ -70,7 +70,7 @@
   .ropeway .cab-time { font-size: 12.5px !important; }
   .ropeway .cab-win b { font-size: 13px !important; }
   .ropeway .cab-win small { font-size: 11px !important; }
-  .ropeway .cab-stop { width: 26px !important; height: 26px !important; font-size: 10.5px !important; }
+  .ropeway .cab-stop { width: 26px !important; height: 26px !important; font-size: 11px !important; }
   .ropeway .cab { animation: itIn .5s calc(var(--i) * .08s) cubic-bezier(.16,1,.3,1) both !important; }
   @keyframes itIn { from { opacity: 0; transform: translateX(-10px); } }
 }

@@ -30,7 +30,7 @@
 .cta-metrics div { padding: 0 22px; border-left: 1px solid rgba(255,255,255,.16); }
 .cta-metrics div:first-child { padding-left: 0; border-left: 0; }
 .cta-metrics b { display: block; font: 800 30px/1 var(--f-display); color: #fff; }
-.cta-metrics small { font: 600 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.cta-metrics small { font: 600 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .cta-perks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .cta-perks li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font: 700 12.5px var(--f-body); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
 .cta-perks i { color: var(--gold); }
@@ -44,10 +44,10 @@
 .cbk-top b { display: block; font: 700 15.5px var(--f-display); }
 .cbk-top small { font-size: 12px; color: var(--ink-2); }
 .cbk-free { margin-left: auto; padding: 4px 10px; border-radius: 999px; font: 700 11px var(--f-mono); background: rgba(34,197,94,.14); color: #15803d; }
-.cbk-label { margin: 0 0 8px; font: 700 10.5px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.cbk-label { margin: 0 0 8px; font: 700 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .cbk-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
 .cbk-days span { position: relative; display: grid; place-items: center; padding: 7px 0 9px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); transition: background .3s, color .3s, transform .3s; }
-.cbk-days small { font: 600 10px var(--f-mono); color: var(--ink-2); } .cbk-days b { font: 800 16px var(--f-display); }
+.cbk-days small { font: 600 11px var(--f-mono); color: var(--ink-2); } .cbk-days b { font: 800 16px var(--f-display); }
 .cbk-days i { position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
 .cbk-days span.on { background: var(--green-d); color: #fff; border-color: transparent; transform: translateY(-2px); }
 .cbk-days span.on small { color: rgba(255,255,255,.75); } .cbk-days span.on i { background: var(--gold); }

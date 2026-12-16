@@ -38,7 +38,7 @@
 .meet-btn:hover, .meet-btn:focus-visible { background: #eae6dd; color: #0b0b0b; border-color: #eae6dd; }
 .meet-btn:hover i { transform: translateX(4px); }
 .meet-frame.in .meet-kick, .meet-frame.in .meet-line, .meet-frame.in .meet-btn { opacity: 1; transform: none; }
-.meet-tag { position: absolute; z-index: 2; right: 2.4%; bottom: 3.5%; font: 600 9px/1 "IBM Plex Mono", monospace; letter-spacing: .28em; text-transform: uppercase; color: rgba(201,164,90,.75); }
+.meet-tag { position: absolute; z-index: 2; right: 2.4%; bottom: 3.5%; font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .28em; text-transform: uppercase; color: rgba(201,164,90,.75); }
 
 @media (max-width: 760px) {
   .meet-copy { position: relative; left: auto; top: auto; width: auto; padding: 22px 22px 30px; }
@@ -65,7 +65,7 @@
 .meet-div:hover .meet-knob, .meet-div:focus-visible .meet-knob, .meet-div.drag .meet-knob { transform: scale(1.1); }
 .meet-div:focus-visible .meet-knob { box-shadow: 0 0 0 3px #c9a45a, 0 8px 22px -6px rgba(0,0,0,.55); }
 .meet-lbl { position: absolute; top: var(--knob-y, 50%); margin-top: -12px; padding: 6px 10px; border-radius: 999px; white-space: nowrap;
-  font: 700 9px/1 "IBM Plex Mono", monospace; letter-spacing: .24em; text-transform: uppercase; pointer-events: none; transition: opacity .3s; }
+  font: 700 11px/1 "IBM Plex Mono", monospace; letter-spacing: .24em; text-transform: uppercase; pointer-events: none; transition: opacity .3s; }
 .meet-lbl-l { right: 50px; color: #1a1a1a; background: rgba(228,228,226,.92); }
 .meet-lbl-r { left: 50px; color: #eae6dd; background: rgba(10,10,10,.7); }
 .meet-frame.ba-hint .meet-knob { animation: meetNudge 2.2s ease-in-out infinite; }

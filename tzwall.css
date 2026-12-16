@@ -33,7 +33,7 @@
 /* plates: little departure-board panels with amber times */
 .tzw .wc-plate { min-width: 0; width: 100%; max-width: 168px; align-items: center; padding: 8px 8px 9px !important; border-radius: 9px;
   background: linear-gradient(180deg, #11161b, #0b0f13) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: inset 0 2px 6px rgba(0,0,0,.6) !important; }
-.tzw .wc-plate b { font: 700 10.5px var(--f-mono); letter-spacing: .14em; color: #c9d3de; white-space: nowrap; }
+.tzw .wc-plate b { font: 700 11px var(--f-mono); letter-spacing: .14em; color: #c9d3de; white-space: nowrap; }
 .tzw .wc-z { display: inline !important; color: #7c8a99; }
 .tzw .wc-dt { font: 700 17px/1.15 var(--f-mono); color: #ffb547; text-shadow: 0 0 8px rgba(255,170,60,.45); letter-spacing: .02em; }
 .tzw .wc-wd { display: inline !important; color: #c98a35; }
@@ -59,7 +59,7 @@
   .tzw .wc:nth-child(4) { grid-column: 2 / span 2; }
   .tzw .wc svg { width: 82px; }
   .tzw .wc-plate { padding: 6px 4px 7px !important; }
-  .tzw .wc-plate b { font-size: 9px; letter-spacing: .06em; }
+  .tzw .wc-plate b { font-size: 11px; letter-spacing: .06em; }
   .tzw .wc-z { display: none !important; }
   .tzw .wc-dt { font-size: 13px; }
   .tzw .wc-wd { display: none !important; }

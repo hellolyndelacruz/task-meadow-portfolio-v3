@@ -58,7 +58,7 @@
 .alti.show { transform: translate(0, -50%); }
 .alti-read { pointer-events: auto; background: var(--night); color: #fff; border-radius: 12px; padding: 7px 9px; text-align: center; box-shadow: var(--shadow-sm); min-width: 62px; }
 .alti-read b { display: block; font: 700 13px var(--f-mono); font-variant-numeric: tabular-nums; }
-.alti-read small { display: block; font: 600 9px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.alti-read small { display: block; font: 600 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 .alti-scale { pointer-events: auto; position: relative; display: flex; flex-direction: column-reverse; gap: 12px; padding: 12px 8px; border-radius: 999px; background: var(--glass-2); backdrop-filter: blur(8px); box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
 .alti-scale::before { content: ""; position: absolute; left: 50%; top: 16px; bottom: 16px; width: 2px; margin-left: -1px; background: var(--line); }
 .alti-scale::after { content: ""; position: absolute; left: 50%; bottom: 16px; width: 2px; margin-left: -1px; height: calc(var(--ap, 0) * (100% - 32px)); background: linear-gradient(0deg, var(--green), var(--red)); border-radius: 2px; transition: height .2s; }

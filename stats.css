@@ -27,7 +27,7 @@
 .cs-stats.in .cs-ring i { transform: none; }
 /* label on top, big gradient number below */
 .cs-txt { display: flex; flex-direction: column-reverse; gap: 2px; }
-.cs-txt small { margin: 0 !important; font-size: 10.5px !important; letter-spacing: .12em !important; }
+.cs-txt small { margin: 0 !important; font-size: 11px !important; letter-spacing: .12em !important; }
 .cs-txt b { font-size: clamp(38px, 3.6vw, 50px) !important; line-height: 1 !important; letter-spacing: -.03em;
   background: linear-gradient(180deg, var(--ink) 40%, color-mix(in srgb, var(--green) 80%, var(--ink))); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* elevation line that draws in, plus a meter */
@@ -50,7 +50,7 @@
   .cs-stat { padding: 12px !important; }
   .cs-ring { width: 30px !important; height: 30px !important; right: 10px; top: 10px; font-size: 12px !important; }
   .cs-txt b { font-size: 30px !important; }
-  .cs-txt small { font-size: 9px !important; max-width: 70%; }
+  .cs-txt small { font-size: 11px !important; max-width: 70%; }
 }
 
 /* desktop: stats column matches the trail-map card height */
@@ -60,7 +60,7 @@
   .xp-top .cs-stat { padding: 10px 14px 10px !important; gap: 2px !important; min-height: 0; }
   .xp-top .cs-ring { width: 30px !important; height: 30px !important; right: 10px; top: 10px; font-size: 12px !important; border-radius: 10px; }
   .xp-top .cs-txt b { font-size: 32px !important; }
-  .xp-top .cs-txt small { font-size: 9.5px !important; }
+  .xp-top .cs-txt small { font-size: 11px !important; }
   .xp-top .cs-stat::before { height: 30px; }
   .xp-top .cs-meter { height: 4px; }
 }

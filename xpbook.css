@@ -28,7 +28,7 @@
   transition: transform 1.5s cubic-bezier(.6,.05,.25,1) .15s, opacity .5s .15s; }
 .xb.open .tl-roles { transform: rotateY(-4deg); opacity: 1; }
 /* page label at the top of the inside panel */
-.xb .tl-roles::before { content: "Inside · Roles & highlights"; position: absolute; top: 8px; right: 22px; font: 600 10px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); opacity: .55; }
+.xb .tl-roles::before { content: "Inside · Roles & highlights"; position: absolute; top: 8px; right: 22px; font: 600 11px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); opacity: .55; }
 .xb .tl-roles { padding-top: 30px; }
 /* the spine of the timeline moves with the wider panel padding */
 .xb .tl-spine { left: 43px; top: 48px; }
@@ -91,7 +91,7 @@
 .pg-curl { position: absolute; right: 0; bottom: 0; z-index: 3; width: 38px; height: 38px; padding: 0; border: 0; cursor: pointer; border-radius: 0 0 20px 0;
   background: linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--ink) 10%, var(--paper)) 50%, var(--card-2) 70%); box-shadow: -2px -2px 6px -3px rgba(0,0,0,.25);
   transform-origin: right bottom; transition: transform .35s cubic-bezier(.2,.8,.2,1.4); }
-.pg-curl span { position: absolute; right: 7px; bottom: 5px; font: 700 10px var(--f-mono); color: var(--ink-2); }
+.pg-curl span { position: absolute; right: 7px; bottom: 5px; font: 700 11px var(--f-mono); color: var(--ink-2); }
 .tl-card:hover .pg-curl, .pg-curl:focus-visible { transform: scale(1.45); }
 .paged .tl-chips { padding-right: 52px; }
 

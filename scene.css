@@ -128,7 +128,7 @@
 .sc-panel { position: absolute; z-index: 5; left: 36px; top: 78px; max-width: min(46%, 360px); padding: 12px 16px 12px; border-radius: 16px; background: var(--glass-2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line); box-shadow: var(--shadow-sm); opacity: 0; transform: translateY(-10px); transition: opacity .5s 1.6s, transform .5s 1.6s cubic-bezier(.16,1,.3,1); }
 .sc.in .sc-panel { opacity: 1; transform: none; }
-.sc-panel small { display: block; font: 700 10.5px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.sc-panel small { display: block; font: 700 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 .sc-panel b { display: block; margin: 3px 0 2px; font: 700 17px/1.25 var(--f-display); }
 .sc-panel > span { display: block; font-size: 13px; color: var(--ink-2); }
 .sc-panel em { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 3px 10px; border-radius: 999px; font: 700 12px var(--f-body); font-style: normal; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green-d); }
@@ -150,7 +150,7 @@ li:first-child .sc-chip.reached .sc-chip-ico { background: #a8733f; border-color
 .sc-chip.is-cur .sc-chip-ico { transform: scale(1.14); box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 55%, transparent); }
 .sc-chip.on .sc-chip-ico { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 30%, transparent); }
 .sc-chip-txt { text-align: center; line-height: 1.2; }
-.sc-chip-txt small { display: block; font: 600 10.5px var(--f-mono); color: var(--ink-2); }
+.sc-chip-txt small { display: block; font: 600 11px var(--f-mono); color: var(--ink-2); }
 .sc-chip-txt b { display: block; font: 700 13px var(--f-body); }
 .sc-chip.is-cur .sc-chip-txt b { color: var(--green-d); }
 
@@ -160,7 +160,7 @@ li:first-child .sc-chip.reached .sc-chip-ico { background: #a8733f; border-color
   .cs-ring { width: 44px; height: 44px; font-size: 15px; }
   .sc { padding: 12px 10px 12px; margin-bottom: 50px; }
   .sc-stage { aspect-ratio: 1000 / 620; }
-  .sc-camp { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 10px; }
+  .sc-camp { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 11px; }
   .sc-panel { position: static; max-width: none; margin: 10px 0 0; opacity: 1; transform: none; }
   .sc-strip { grid-template-columns: repeat(6, minmax(76px, 1fr)); overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
   .sc-strip::before, .sc-strip::after { display: none; }

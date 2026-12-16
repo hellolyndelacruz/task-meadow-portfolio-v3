@@ -12,7 +12,7 @@
   border-radius: 12px; font: 800 clamp(18px, 2.4vw, 24px) var(--f-display); letter-spacing: .04em; color: #fff4dc;
   background: repeating-linear-gradient(92deg, rgba(0, 0, 0, .06) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9a6a3f, #6e4526);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 14px 24px -12px rgba(0, 0, 0, .6); text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
-.cb-plank small { font: 600 10.5px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #ffd58a; text-shadow: none; }
+.cb-plank small { font: 600 11px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #ffd58a; text-shadow: none; }
 .cb-cross { width: 26px; height: 26px; flex: none; border-radius: 6px; background: #d52b1e; position: relative; box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
 .cb-cross::before, .cb-cross::after { content: ""; position: absolute; left: 50%; top: 50%; background: #fff; transform: translate(-50%, -50%); }
 .cb-cross::before { width: 15px; height: 4px; } .cb-cross::after { width: 4px; height: 15px; }

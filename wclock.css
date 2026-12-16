@@ -33,7 +33,7 @@
 .wc-plate { display: flex; flex-direction: column; gap: 2px; padding: 7px 11px; border-radius: 10px; min-width: 104px;
   background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(240,244,248,.78)); border: 1px solid rgba(255,255,255,.9);
   box-shadow: 0 6px 14px -8px rgba(20,35,55,.45), inset 0 -1px 0 rgba(20,35,55,.08); color: #1d2733; }
-.wc-plate b { font: 700 10.5px var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: #5a6676; }
+.wc-plate b { font: 700 11px var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: #5a6676; }
 .wc-dt { font: 800 15px/1.1 var(--f-display, Georgia, serif); color: #1d2733; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .wc-plate em { display: inline-flex; align-items: center; gap: 5px; font: 700 11px var(--f-body, sans-serif); font-style: normal; color: #2e7d4f; }
 .wc-r .wc-plate em { justify-content: flex-end; }
@@ -61,7 +61,7 @@
   .wc svg { width: 54px; filter: drop-shadow(0 6px 8px rgba(20,35,55,.28)); }
   .wc-plate { min-width: 0; padding: 0; background: none; border: 0; box-shadow: none !important; align-items: center; }
   .wc-plate b { font-size: 8.5px; letter-spacing: .08em; white-space: nowrap; }
-  .wc-dt { font-size: 10.5px; font-family: var(--f-mono, monospace); font-weight: 700; }
+  .wc-dt { font-size: 11px; font-family: var(--f-mono, monospace); font-weight: 700; }
   .wc-dt { word-spacing: -2px; } .wc-wd { display: none; }
   .wc-plate em { font-size: 0; }
   .wc-plate em i { width: 6px; height: 6px; }
