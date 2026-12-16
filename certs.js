@@ -1,59 +1,64 @@
-// Certificates: a swipeable glass rail, and a glass lightbox gallery (swipe, arrows, keys, thumbnails)
+// Certificates: an editorial gallery (one featured certificate + an index) and a lightbox for full-size viewing (swipe, arrows, keys, thumbnails)
 (function () {
   var rail = document.querySelector("#certificates .certs"); if (!rail) return;
   var cards = Array.prototype.slice.call(rail.querySelectorAll(".cert")); if (!cards.length) return;
   var n = cards.length, pad = function (x) { return (x < 10 ? "0" : "") + x; };
 
-  // ---- coverflow: the centre card raised in front, its neighbours blurred on each side ----
-  rail.classList.add("cg-stack", "cg-fan");
-  if ("IntersectionObserver" in window) { var cfIO = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { rail.classList.add("fan-open"); cfIO.disconnect(); } }, { threshold: .25 }); cfIO.observe(rail); } else rail.classList.add("fan-open");
-  var cfCur = 0, cfBusy = false, cfTouched = false;
-  var cfNav = document.createElement("div"); cfNav.className = "cg-nav";
-  cfNav.innerHTML = '<button type="button" class="cg-prev" aria-label="Previous certificate"><i class="fa-solid fa-arrow-right"></i></button>' +
-    '<span class="cg-mid"><span class="cg-count" aria-live="polite"></span><span class="cg-dots" aria-hidden="true">' + cards.map(function () { return "<i></i>"; }).join("") + '</span></span>' +
-    '<button type="button" class="cg-next" aria-label="Next certificate"><i class="fa-solid fa-arrow-left"></i></button>';
-  rail.parentNode.insertBefore(cfNav, rail.nextSibling);
-  var cfHintEl = document.createElement("div"); cfHintEl.className = "cg-swipe"; cfHintEl.setAttribute("aria-hidden", "true");
-  cfHintEl.innerHTML = '<span class="cg-hand"><i class="fa-regular fa-hand-pointer"></i></span><i class="fa-solid fa-chevron-left"></i><i class="fa-solid fa-chevron-left"></i><b>Swipe</b>';
-  rail.appendChild(cfHintEl);
-  var cfDots = cfNav.querySelectorAll(".cg-dots i"), cfCount = cfNav.querySelector(".cg-count");
-  var cfPOS = { 0: "p0", 1: "pR", "-1": "pL", 2: "pHR", "-2": "pHL" };
-  function cfPaint() {
-    cards.forEach(function (c, i) {
-      var d = (i - cfCur + n) % n, pos = d === 0 ? 0 : d === 1 ? 1 : d === n - 1 ? -1 : d <= n / 2 ? 2 : -2;
-      c.classList.remove("p0", "pR", "pL", "pHR", "pHL"); c.classList.add(cfPOS[pos]);
-      c.classList.toggle("is-top", pos === 0);
-      var sd = d > n / 2 ? d - n : d; c.style.setProperty("--d", sd); c.style.setProperty("--ad", Math.abs(sd)); c.setAttribute("aria-hidden", pos ? "true" : "false"); c.tabIndex = pos ? -1 : 0;
-    });
-    Array.prototype.forEach.call(cfDots, function (d, k) { d.classList.toggle("on", k === cfCur); });
-    cfCount.textContent = pad(cfCur + 1) + " / " + pad(n);
-  }
-  function cfSeen() { if (!cfTouched) { cfTouched = true; cfHintEl.classList.add("gone"); } }
-  function cfGo(i) { if (cfBusy) return; cfBusy = true; cfCur = (i + n) % n; cfPaint(); cfSeen(); setTimeout(function () { cfBusy = false; }, 460); }
-  function cfNext() { cfGo(cfCur + 1); }
-  function cfPrev() { cfGo(cfCur - 1); }
-  cfNav.querySelector(".cg-next").addEventListener("click", cfNext);
-  cfNav.querySelector(".cg-prev").addEventListener("click", cfPrev);
-  rail.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") cfNext(); if (e.key === "ArrowRight") cfPrev(); });
-  cfPaint();
-
-  // drag or swipe the centre card: left = next, right = back
-  var cfSx = null, cfSy = 0, cfDx = 0, cfMoved = 0, cfDragEl = null, cfHoriz = false;
-  rail.addEventListener("pointerdown", function (e) {
-    var c = e.target.closest(".cert"); if (!c || !c.classList.contains("is-top") || cfBusy) return;
-    cfSx = e.clientX; cfSy = e.clientY; cfDx = 0; cfMoved = 0; cfHoriz = false; cfDragEl = c; c.classList.add("dragging");
+  // ---- editorial gallery: one featured certificate, the rest as an index beside it ----
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+  var info = cards.map(function (c) {
+    var a = c.querySelector(".cert-img"), img = a && a.querySelector("img"), b = c.querySelector(".cert-body");
+    var t = function (s) { var el = b.querySelector(s); return el ? el.textContent.trim() : ""; };
+    return { href: a.getAttribute("href"), img: img ? img.getAttribute("src") : null, alt: img ? img.alt : "", paper: a.querySelector(".cp-inner"),
+      title: t("h3"), from: t(".from"), date: t(".date"), cid: t(".cid"), pdf: /\.pdf$/i.test(a.getAttribute("href")),
+      tags: [].map.call(b.querySelectorAll(".tags span"), function (s) { return s.textContent.trim(); }) };
   });
-  window.addEventListener("pointermove", function (e) {
-    if (cfSx === null) return; cfDx = e.clientX - cfSx; cfMoved = Math.max(cfMoved, Math.abs(cfDx));
-    if (!cfHoriz && Math.abs(cfDx) > 8 && Math.abs(cfDx) > Math.abs(e.clientY - cfSy)) cfHoriz = true;
-    if (cfHoriz) { cfDragEl.style.setProperty("--dx", cfDx + "px"); cfDragEl.style.setProperty("--rot", (cfDx * .04) + "deg"); }
-  }, { passive: true });
-  function cfEnd() {
-    if (cfSx === null) return; var c = cfDragEl; cfSx = null; cfDragEl = null; c.classList.remove("dragging");
-    c.style.removeProperty("--dx"); c.style.removeProperty("--rot");
-    if (cfHoriz && cfDx < -60) cfNext(); else if (cfHoriz && cfDx > 60) cfPrev();
+  var gx = document.createElement("div"); gx.className = "cgx";
+  gx.innerHTML = '<figure class="cgx-feat"><button type="button" class="cgx-shot" aria-label="View this certificate full size"></button>' +
+    '<figcaption class="cgx-cap" aria-live="polite"></figcaption></figure>' +
+    '<div class="cgx-side"><p class="cgx-kick">The collection · ' + pad(n) + ' certificates</p><ol class="cgx-index" role="tablist" aria-label="Certificates" aria-orientation="vertical"></ol></div>';
+  rail.parentNode.insertBefore(gx, rail); rail.hidden = true;
+  var line = rail.parentNode.querySelector(".string"); if (line) line.hidden = true;
+  var shot = gx.querySelector(".cgx-shot"), cap = gx.querySelector(".cgx-cap"), list = gx.querySelector(".cgx-index"), feat = gx.querySelector(".cgx-feat");
+  shot.id = "cgxPanel"; shot.setAttribute("role", "tabpanel");
+  info.forEach(function (d, i) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.id = "cgxTab" + i; b.setAttribute("aria-controls", "cgxPanel");
+    b.innerHTML = '<span class="cgx-th" aria-hidden="true">' + (d.img ? '<img src="' + d.img + '" alt="" loading="lazy">' : '<i class="fa-solid fa-award"></i>') + "</span>" +
+      '<span class="cgx-no" aria-hidden="true">' + pad(i + 1) + '</span><span class="cgx-t"><b>' + esc(d.title) + "</b><small>" + esc(d.from) + "</small></span>";
+    b.addEventListener("click", function () { show(i, true); if (window.matchMedia && matchMedia("(max-width: 900px)").matches) feat.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
+    li.appendChild(b); list.appendChild(li);
+  });
+  var tabs = [].slice.call(list.querySelectorAll("button")), sel = -1;
+  list.addEventListener("keydown", function (e) {
+    var k = e.key, i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var j = k === "ArrowDown" || k === "ArrowRight" ? (i + 1) % n : k === "ArrowUp" || k === "ArrowLeft" ? (i - 1 + n) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+    if (j < 0) return; e.preventDefault(); tabs[j].focus(); show(j, true);
+  });
+  function paint(i) {
+    var d = info[i];
+    shot.innerHTML = d.img ? '<img src="' + d.img + '" alt="' + esc(d.alt) + '">' : '<span class="cgx-paper">' + (d.paper ? d.paper.innerHTML : "") + "</span>";
+    shot.classList.toggle("is-paper", !d.img);
+    cap.innerHTML = '<p class="cgx-num">No. ' + pad(i + 1) + " <span>of " + pad(n) + "</span></p><h3>" + esc(d.title) + "</h3>" +
+      '<p class="cgx-from">' + esc(d.from) + (d.date ? " · " + esc(d.date) : "") + "</p>" +
+      (d.tags.length ? '<p class="cgx-tags">' + d.tags.map(esc).join(" · ") + "</p>" : "") +
+      (d.cid ? '<p class="cgx-cid">' + esc(d.cid) + "</p>" : "") +
+      '<p class="cgx-acts"><button type="button" class="cgx-view">View full size</button>' +
+      '<a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + (d.pdf ? "Open the PDF" : "Open the original") + ' <span aria-hidden="true">↗</span></a></p>';
+    cap.querySelector(".cgx-view").addEventListener("click", function () { openAt(sel); });
   }
-  window.addEventListener("pointerup", cfEnd); window.addEventListener("pointercancel", cfEnd);
+  var swapT = 0, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i, anim) {
+    if (i === sel) return; sel = i;
+    tabs.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
+    shot.setAttribute("aria-labelledby", "cgxTab" + i);
+    if (!anim || reduce) { paint(i); return; }
+    clearTimeout(swapT); feat.classList.add("is-out");
+    swapT = setTimeout(function () { paint(i); feat.classList.remove("is-out"); }, 260);
+  }
+  shot.addEventListener("click", function () { openAt(sel); });
+  show(0, false);
+
 
   // ---- lightbox ----
   var data = cards.map(function (c) {
@@ -108,13 +113,8 @@
   });
   stage.addEventListener("click", function (e) { if (swiped && e.target.closest("a")) e.preventDefault(); swiped = false; });
 
-  cards.forEach(function (c, i) {
-    c.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (cfMoved > 8) { cfMoved = 0; return; }
-      if (!c.classList.contains("is-top")) { cfGo(i); return; }
-      track.style.transition = "none"; go(i); void track.offsetWidth; track.style.transition = "";
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    });
-  });
+  function openAt(i) {
+    track.style.transition = "none"; go(i); void track.offsetWidth; track.style.transition = "";
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
 })();
