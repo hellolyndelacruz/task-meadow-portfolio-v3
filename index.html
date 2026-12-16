@@ -958,14 +958,94 @@
         </header>
 
         <div class="wk-tabs reveal" role="tablist" aria-label="Sample work">
-          <button type="button" role="tab" id="wkTab1" aria-controls="wkLead" aria-selected="true"><i class="fa-solid fa-magnifying-glass-chart"></i> Lead Generation</button>
+          <button type="button" role="tab" id="wkTab7" aria-controls="wkPlanner" aria-selected="true"><i class="fa-solid fa-table-cells"></i> Meadow Method</button>
+          <button type="button" role="tab" id="wkTab1" aria-controls="wkLead" aria-selected="false"><i class="fa-solid fa-magnifying-glass-chart"></i> Lead Generation</button>
           <button type="button" role="tab" id="wkTab5" aria-controls="wkCrm" aria-selected="false"><i class="fa-solid fa-address-book"></i> HubSpot CRM</button>
           <button type="button" role="tab" id="wkTab6" aria-controls="wkStudio" aria-selected="false"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Workspace</button>
           <button type="button" role="tab" id="wkTab2" aria-controls="wkSocial" aria-selected="false"><i class="fa-regular fa-calendar-days"></i> Social Media Scheduling</button>
           <button type="button" role="tab" id="wkTab3" aria-controls="wkContent" aria-selected="false"><i class="fa-solid fa-pen-ruler"></i> Content Creation</button>
         </div>
 
-        <div class="wk reveal" id="wkLead" role="tabpanel" aria-labelledby="wkTab1">
+        <div class="wk wk-cs reveal" id="wkPlanner" role="tabpanel" aria-labelledby="wkTab7">
+          <aside class="wk-brief">
+            <p class="wk-kick"><i class="fa-solid fa-seedling"></i> Personal project · AI-assisted build</p>
+            <h3>The Meadow Method v1.3: an automated finance and productivity planner in Google Sheets</h3>
+            <p class="cs-intro">My budget, bills, freelance invoices and weekly plans were spread across separate apps and notes. I wanted one workbook where an entry is logged once and the budgets, trackers and dashboards update from it.</p>
+            <ul class="wk-stats">
+              <li><b>22</b><small>Connected tabs</small></li>
+              <li><b>7</b><small>Personal-edition scripts</small></li>
+              <li><b>53</b><small>Checks passing</small></li>
+            </ul>
+            <p class="wk-sub">My role</p>
+            <ol class="wk-steps">
+              <li><i class="fa-solid fa-diagram-project"></i><span><b>Workflow design</b>Planned the 22 tabs around one Transactions log, so budgets, bills, accounts, savings and debt all read from the same source</span></li>
+              <li><i class="fa-solid fa-robot"></i><span><b>AI-assisted build</b>Briefed an AI coding assistant in plain language for the formulas and Apps Script, then reviewed and revised what it produced</span></li>
+              <li><i class="fa-solid fa-vial"></i><span><b>Testing</b>Ran the validation script after every change, plus manual functional and regression checks</span></li>
+              <li><i class="fa-solid fa-screwdriver-wrench"></i><span><b>Troubleshooting</b>Traced each mismatch back to the formula or script behind it, fixed it and re-ran the checks</span></li>
+              <li><i class="fa-solid fa-book-open"></i><span><b>Documentation</b>Kept numbered versions (v1.1 to v1.3) with backups, and wrote the User Guide inside the workbook</span></li>
+            </ol>
+          </aside>
+
+          <div class="wk-sheet">
+            <div class="wk-bar">
+              <span class="wk-gs cs-gs cs-gs-ms" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
+              <span class="wk-title"><b>The Meadow Method v1.3</b><small>Google Sheets · 10 screenshots · fictional demo data</small></span>
+              <a class="cs-demo" href="https://docs.google.com/spreadsheets/d/1HdvHpSF32Gz57bhyHPGYmT-_UNDZpueJC6MyEGO83t0/edit" target="_blank" rel="noopener" aria-label="Open the live demo in Google Sheets (view-only, opens in a new tab)"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Live demo</span></a>
+            </div>
+            <div class="cs-gal">
+              <button type="button" class="wk-orig cs-shot cs-wide" data-src="assets/works/mm-01.jpg" data-cap="1. Dashboard: month and year-to-date totals, cash flow by month, savings goals and debt payoff (fictional demo data)"><img src="assets/works/mm-01-t.jpg" alt="Meadow Method dashboard with income, expenses and cash flow" width="1280" height="360" loading="lazy"><span><b>01</b>Dashboard</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-02.jpg" data-cap="2. Transactions: the one log every other tab reads from, with PHP and USD entries converted at a saved rate"><img src="assets/works/mm-02-t.jpg" alt="Transactions log with dates, types, categories and amounts" width="640" height="360" loading="lazy"><span><b>02</b>One transaction log</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-03.jpg" data-cap="3. Monthly Budget: budget against actual for each category, flagged on track, near limit or over"><img src="assets/works/mm-03-t.jpg" alt="Monthly budget table with progress bars and status" width="640" height="360" loading="lazy"><span><b>03</b>Budget vs actual</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-04.jpg" data-cap="4. Bills &amp; Subscriptions: due dates and autopay, marked Paid once a matching payment is logged"><img src="assets/works/mm-04-t.jpg" alt="Bills and subscriptions with due dates and paid status" width="640" height="360" loading="lazy"><span><b>04</b>Bills and due dates</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-05.jpg" data-cap="5. Freelance Income: clients, projects and invoices (sample clients)"><img src="assets/works/mm-05-t.jpg" alt="Freelance income tracker with clients and projects" width="640" height="360" loading="lazy"><span><b>05</b>Freelance invoices</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-06.jpg" data-cap="6. Account Tracker: balances for each account, worked out from Transactions, and net worth"><img src="assets/works/mm-06-t.jpg" alt="Account tracker with balances and net worth" width="640" height="360" loading="lazy"><span><b>06</b>Accounts and net worth</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-07.jpg" data-cap="7. Weekly Planner: daily priorities, task checklists, a habit tracker and daily spending"><img src="assets/works/mm-07-t.jpg" alt="Weekly planner with tasks and habit tracker" width="640" height="360" loading="lazy"><span><b>07</b>Weekly planner</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-08.jpg" data-cap="8. Loans &amp; Receivables: borrower and loan tracking, set up but empty in the demo"><img src="assets/works/mm-08-t.jpg" alt="Loans and receivables tracker" width="640" height="360" loading="lazy"><span><b>08</b>Loans &amp; receivables</span></button>
+              <button type="button" class="wk-orig cs-shot cs-wide" data-src="assets/works/mm-09.jpg" data-cap="9. Validation run from the workbook's own menu: 53 checks, all passing (two scroll positions of one dialog, side by side)"><img src="assets/works/mm-09-t.jpg" alt="List of validation checks, each marked with a tick" width="1144" height="322" loading="lazy"><span><b>09</b>53 checks passing</span></button>
+              <button type="button" class="wk-orig cs-shot" data-src="assets/works/mm-10.jpg" data-cap="10. Welcome tab: links to every section and a three-step start"><img src="assets/works/mm-10-t.jpg" alt="Welcome tab with navigation buttons" width="640" height="360" loading="lazy"><span><b>10</b>Welcome and navigation</span></button>
+            </div>
+            <div class="cs-road">
+              <div>
+                <p class="wk-sub"><i class="fa-solid fa-list-check"></i> What it covers</p>
+                <ul class="cs-status">
+                  <li><i class="fa-solid fa-circle-check"></i>Transactions in PHP and USD, with the rate saved on each entry</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Monthly and weekly budgets, savings goals and an emergency fund</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Bills, subscriptions, debt, loans and receivables</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Freelance invoices, account balances and net worth</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Yearly, monthly, weekly and daily planners, goals, a vision board and a wishlist</li>
+                </ul>
+              </div>
+              <div>
+                <p class="wk-sub"><i class="fa-solid fa-gears"></i> What runs on its own</p>
+                <ul class="cs-status">
+                  <li><i class="fa-solid fa-circle-check"></i>Dashboards, reports and summaries recalculate from the transaction log</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Bills switch to Paid when a matching payment is logged</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Formula cells are protected, and entries are checked with dropdowns and validation</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Planner memory keeps saved entries in step with what's on screen</li>
+                </ul>
+              </div>
+              <div>
+                <p class="wk-sub"><i class="fa-solid fa-clipboard-check"></i> How I tested it</p>
+                <ul class="cs-status">
+                  <li><i class="fa-solid fa-circle-check"></i>53 automated checks in four groups (core, planners and reviews, release, loans), all passing</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Manual functional and regression testing after each change</li>
+                  <li><i class="fa-solid fa-circle-check"></i>Backups and numbered versions before every update</li>
+                </ul>
+              </div>
+              <div>
+                <p class="wk-sub"><i class="fa-solid fa-flag-checkered"></i> Where it ended up</p>
+                <ul class="cs-status">
+                  <li><i class="fa-solid fa-circle-check"></i>A working v1.3 workbook: 22 connected tabs with a built-in User Guide</li>
+                  <li><i class="fa-solid fa-circle-check"></i>A personal edition with 7 Apps Script files behind its menus and checks</li>
+                  <li><i class="fa-solid fa-circle-check"></i>A public, view-only demo filled with fictional data</li>
+                </ul>
+              </div>
+            </div>
+            <p class="wk-foot"><i class="fa-solid fa-shield-halved"></i> All names, clients and amounts are fictional demo data. The demo opens view-only: you can look through every tab and formula, but edit-triggered automations and the Meadow menu run only with editing access, which is where screenshots 09 and 10 were taken.</p>
+          </div>
+        </div>
+
+        <div class="wk reveal" id="wkLead" role="tabpanel" aria-labelledby="wkTab1" hidden>
           <div class="wk-set" data-set="usa">
           <aside class="wk-brief">
             <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
@@ -1110,9 +1190,9 @@
             <p class="wk-kick"><i class="fa-solid fa-bullseye"></i> The brief</p>
             <h3>Plan and schedule weeks of content across three channels in Buffer.</h3>
             <ul class="wk-stats">
-              <li><b>63</b><small>Posts scheduled</small></li>
               <li><b>3</b><small>Channels</small></li>
-              <li><b>19</b><small>Days in a row</small></li>
+              <li><b>4</b><small>Weeks planned</small></li>
+              <li><b>Daily</b><small>Content scheduling</small></li>
             </ul>
             <p class="wk-sub">Channels</p>
             <ul class="wk-ch">
@@ -1136,8 +1216,8 @@
             </div>
             <div class="wk-bar">
               <span class="wk-gs sc-gs" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
-              <span class="wk-title"><b>Publishing calendar · Nov 29 – Dec 19, 2026</b><small>Buffer · Month view · Manila time</small></span>
-              <button type="button" class="wk-orig" data-src="assets/works/buffer-calendar.png?v=2" data-cap="My original Buffer publishing calendar, December 2026"><i class="fa-regular fa-image"></i><span>View original</span></button>
+              <span class="wk-title"><b>Publishing calendar · December 2026</b><small>Buffer · Month view · Manila time</small></span>
+              <button type="button" class="wk-orig" data-src="assets/works/buffer-calendar.jpg?v=3" data-cap="My Buffer month view for December 2026: daily posts scheduled to Facebook, Instagram and LinkedIn for my own brand"><i class="fa-regular fa-image"></i><span>View original</span></button>
             </div>
             <div class="wk-scroll sc-scroll">
               <div class="sc-cal">
@@ -1157,12 +1237,19 @@
                 <div class="sc-day"><b>11</b><span class="sc-post sc-ig" style="--k:36"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>11:00 AM</span><span class="sc-post sc-li" style="--k:37"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>11:00 AM</span><span class="sc-post sc-fb" style="--k:38"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>11:00 AM</span></div>
                 <div class="sc-day"><b>12</b><span class="sc-post sc-ig" style="--k:39"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 AM</span><span class="sc-post sc-fb" style="--k:40"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 AM</span><span class="sc-post sc-li" style="--k:41"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 AM</span></div>
                 <div class="sc-day"><b>13</b><span class="sc-post sc-li" style="--k:42"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 AM</span><span class="sc-post sc-ig" style="--k:43"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 AM</span><span class="sc-post sc-fb" style="--k:44"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 AM</span></div>
-                <div class="sc-day"><b>14</b><span class="sc-post sc-ig" style="--k:45"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>2:00 PM</span><span class="sc-post sc-li" style="--k:46"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>2:00 PM</span><span class="sc-post sc-fb" style="--k:47"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>2:00 PM</span></div>
+                <div class="sc-day"><b>14</b><span class="sc-post sc-li" style="--k:45"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>2:00 PM</span><span class="sc-post sc-ig" style="--k:46"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>3:03 PM</span><span class="sc-post sc-fb" style="--k:47"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>3:03 PM</span></div>
                 <div class="sc-day"><b>15</b><span class="sc-post sc-li" style="--k:48"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>2:00 PM</span><span class="sc-post sc-ig" style="--k:49"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>2:00 PM</span><span class="sc-post sc-fb" style="--k:50"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>2:00 PM</span></div>
-                <div class="sc-day"><b>16</b><span class="sc-post sc-ig" style="--k:51"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>2:00 PM</span><span class="sc-post sc-fb" style="--k:52"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>2:00 PM</span><span class="sc-post sc-li" style="--k:53"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>2:00 PM</span></div>
-                <div class="sc-day"><b>17</b><span class="sc-post sc-li" style="--k:54"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>2:00 PM</span><span class="sc-post sc-fb" style="--k:55"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>2:00 PM</span><span class="sc-post sc-ig" style="--k:56"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>2:00 PM</span></div>
-                <div class="sc-day sc-empty"><b>18</b></div>
-                <div class="sc-day sc-empty"><b>19</b></div>
+                <div class="sc-day"><b>16</b><span class="sc-post sc-ig" style="--k:51"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span><span class="sc-post sc-fb" style="--k:52"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 PM</span><span class="sc-post sc-li" style="--k:53"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span></div>
+                <div class="sc-day"><b>17</b><span class="sc-post sc-li" style="--k:54"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-post sc-fb" style="--k:55"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 PM</span><span class="sc-post sc-ig" style="--k:56"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span></div>
+                <div class="sc-day"><b>18</b><span class="sc-post sc-li" style="--k:57"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-post sc-fb" style="--k:58"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 PM</span><span class="sc-post sc-ig" style="--k:59"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span></div>
+                <div class="sc-day"><b>19</b><span class="sc-post sc-fb" style="--k:60"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 PM</span><span class="sc-post sc-li" style="--k:61"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-post sc-ig" style="--k:62"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span></div>
+                <div class="sc-day"><b>20</b><span class="sc-post sc-ig" style="--k:63"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span><span class="sc-post sc-fb" style="--k:64"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 PM</span><span class="sc-more" title="More posts below the visible part of the screenshot">+ more</span></div>
+                <div class="sc-day"><b>21</b><span class="sc-post sc-fb" style="--k:65"><i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>10:00 PM</span><span class="sc-post sc-li" style="--k:66"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-more" title="More posts below the visible part of the screenshot">+ more</span></div>
+                <div class="sc-day"><b>22</b><span class="sc-post sc-ig" style="--k:67"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span><span class="sc-post sc-li" style="--k:68"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-more" title="More posts below the visible part of the screenshot">+ more</span></div>
+                <div class="sc-day"><b>23</b><span class="sc-post sc-ig" style="--k:69"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span><span class="sc-post sc-li" style="--k:70"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-more" title="More posts below the visible part of the screenshot">+ more</span></div>
+                <div class="sc-day"><b>24</b><span class="sc-post sc-li" style="--k:71"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-post sc-ig" style="--k:72"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span><span class="sc-more" title="More posts below the visible part of the screenshot">+ more</span></div>
+                <div class="sc-day"><b>25</b><span class="sc-post sc-ig" style="--k:73"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span><span class="sc-post sc-li" style="--k:74"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-more" title="More posts below the visible part of the screenshot">+ more</span></div>
+                <div class="sc-day"><b>26</b><span class="sc-post sc-li" style="--k:75"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i>10:00 PM</span><span class="sc-post sc-ig" style="--k:76"><i class="fa-brands fa-instagram" aria-label="Instagram"></i>10:00 PM</span><span class="sc-more" title="More posts below the visible part of the screenshot">+ more</span></div>
               </div>
             </div>
             <p class="wk-foot"><i class="fa-brands fa-buffer"></i> Scheduled in Buffer for my own pages: Task Meadow by Lyn on Facebook and Instagram, and my LinkedIn.</p>

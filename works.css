@@ -96,9 +96,9 @@
 @keyframes scDrop { to { opacity: 1; transform: none; } }
 
 /* ---------- "View original": the real screenshot in a lightbox ---------- */
-.wk-orig { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--green);
+.wk-orig, .cs-demo { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--green);
   font: 700 12.5px var(--f-body); color: var(--green); background: var(--card); cursor: pointer; transition: background .25s, color .25s, transform .25s; }
-.wk-orig:hover { background: var(--green); color: #fff; transform: translateY(-1px); }
+.wk-orig:hover, .cs-demo:hover { background: var(--green); color: #fff; transform: translateY(-1px); }
 .wk-lb { width: min(1280px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--card); color: var(--ink);
   box-shadow: 0 40px 100px -20px rgba(0, 0, 0, .7); }
 .wk-lb::backdrop { background: rgba(8, 12, 18, .72); backdrop-filter: blur(4px); }
@@ -112,7 +112,7 @@
 .wk-lb-body img { display: block; width: 100%; height: auto; cursor: zoom-in; }
 .wk-lb-body.zoom img { width: 200%; max-width: none; cursor: zoom-out; }
 .wk-lb-hint { margin: 0; padding: 8px 16px; font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--line); }
-@media (max-width: 600px) { .wk-orig span { display: none; } }
+@media (max-width: 600px) { .wk-orig span, .cs-demo span { display: none; } }
 
 /* ---------- content creation sample: Instagram carousel viewer ---------- */
 .ct-gs { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
@@ -258,3 +258,7 @@
 .cs-next i { color: var(--ink-2); }
 .wk-lb-body img[src*="ms-6"] { width: auto; max-width: 100%; margin: 0 auto; }
 @media (max-width: 600px) { .cs-gal { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; } .cs-gal .cs-shot span { font-size: 11.5px; padding: 6px 8px; } }
+/* meadow method case study */
+.cs-demo { text-decoration: none; }
+.cs-intro { margin: -4px 0 16px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+@media (min-width: 700px) { .cs-gal .cs-wide { grid-column: span 2; } .cs-gal .cs-wide img { aspect-ratio: 32 / 9; } }
