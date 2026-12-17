@@ -146,7 +146,7 @@
     // phones and low-power devices: the same reel as a light CSS film strip, built from the Tool Desk tiles
     box.classList.add("nogl");
     var strip = document.createElement("div"); strip.className = "tg-strip"; strip.setAttribute("aria-hidden", "true");
-    var cells = tiles.map(function (t) { return '<span class="tg-cell" style="--c:' + (t.style.getPropertyValue("--c") || "#333") + '"><span class="tg-ci">' + t.querySelector(".kt-ico").innerHTML + '</span><b>' + t.querySelector(".kt-txt b").textContent + "</b></span>"; }).join("");
+    var cells = tiles.map(function (t) { return '<span class="tg-cell" style="--c:' + (t.style.getPropertyValue("--c") || "#333") + '"><span class="tg-ci' + (t.querySelector(".kt-logo") ? " lg" : "") + '">' + t.querySelector(".kt-ico").innerHTML + '</span><b>' + t.querySelector(".kt-txt b").textContent + "</b></span>"; }).join("");
     strip.innerHTML = '<div class="tg-run">' + cells + cells + "</div>";
     strip.addEventListener("click", function () { desk(null); });
     box.insertBefore(strip, btn);
@@ -222,7 +222,8 @@
   function iconOf(t) {
     var ico = t.querySelector(".kt-ico"), cs = getComputedStyle(t);
     var c = (t.style.getPropertyValue("--c") || "#334").trim(), fg = (t.style.getPropertyValue("--fg") || "#fff").trim(), ring = (t.style.getPropertyValue("--ring") || "").trim();
-    var o = { c: c, fg: fg, ring: ring, pad: ico.classList.contains("pad") };
+    var logo = ico.classList.contains("kt-logo"); // full-colour brand logo on a white tile
+    var o = { c: logo ? "#ffffff" : c, fg: fg, ring: logo ? c : ring, pad: logo || ico.classList.contains("pad") };
     var use = ico.querySelector("use"), img = ico.querySelector("img"), fa = ico.querySelector("i");
     return new Promise(function (res) {
       function done(im) { o.img = im; res(o); }

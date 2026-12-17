@@ -226,7 +226,7 @@
 
   // 8. Altimeter: a side gauge that climbs from the valley to the Matterhorn as you scroll
   (function () {
-    var names = { home: "Home", intro: "About", defense: "Services", experience: "Experience", certificates: "Certificates", tools: "Tools", works: "Sample Work", recommendations: "Reviews", dream: "Dream", contact: "Contact" };
+    var names = { home: "Home", intro: "About", defense: "Services", experience: "Experience", certificates: "Certificates", tools: "Tools", works: "Projects", recommendations: "Recommendations", dream: "Dream", contact: "Contact" };
     var secs = Object.keys(names).map($).filter(Boolean);
     if (!secs.length) return;
     var box = document.createElement("nav");

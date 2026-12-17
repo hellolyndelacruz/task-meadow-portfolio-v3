@@ -22,7 +22,7 @@ window.TMClock = (function () {
   function face() {
     if (FACE) return FACE;
     var s = '<circle cx="50" cy="50" r="49.5" fill="url(#wcBezel)"/><circle cx="50" cy="50" r="46" fill="url(#wcLip)"/>' +
-      '<circle class="wc-face" cx="50" cy="50" r="44.6"/><circle cx="50" cy="50" r="44.6" fill="url(#wcVig)"/><g class="wc-ink">';
+      '<circle class="wc-face" cx="50" cy="50" r="44.6"/><circle class="wc-nf" cx="50" cy="50" r="44.6" fill="url(#wcNight)"/><circle cx="50" cy="50" r="44.6" fill="url(#wcVig)"/><g class="wc-ink">';
     for (var i = 0; i < 60; i++) {
       var h = i % 5 === 0, a = i * 6 * Math.PI / 180, r1 = 41.6, r2 = h ? 35.4 : 39.2;
       s += '<line x1="' + (50 + r1 * Math.sin(a)).toFixed(2) + '" y1="' + (50 - r1 * Math.cos(a)).toFixed(2) + '" x2="' + (50 + r2 * Math.sin(a)).toFixed(2) + '" y2="' + (50 - r2 * Math.cos(a)).toFixed(2) + '" stroke-width="' + (h ? 2.1 : .7) + '"/>';

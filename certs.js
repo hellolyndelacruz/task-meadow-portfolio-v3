@@ -1,63 +1,42 @@
-// Certificates: an editorial gallery (one featured certificate + an index) and a lightbox for full-size viewing (swipe, arrows, keys, thumbnails)
+// Certificates: a gallery grid of framed prints and a lightbox for full-size viewing (swipe, arrows, keys, thumbnails)
 (function () {
   var rail = document.querySelector("#certificates .certs"); if (!rail) return;
   var cards = Array.prototype.slice.call(rail.querySelectorAll(".cert")); if (!cards.length) return;
   var n = cards.length, pad = function (x) { return (x < 10 ? "0" : "") + x; };
 
-  // ---- editorial gallery: one featured certificate, the rest as an index beside it ----
+  // ---- gallery: every certificate as a framed print in a responsive grid (3 / 2 / 1 columns) ----
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var info = cards.map(function (c) {
     var a = c.querySelector(".cert-img"), img = a && a.querySelector("img"), b = c.querySelector(".cert-body");
     var t = function (s) { var el = b.querySelector(s); return el ? el.textContent.trim() : ""; };
-    return { href: a.getAttribute("href"), img: img ? img.getAttribute("src") : null, alt: img ? img.alt : "", paper: a.querySelector(".cp-inner"),
+    return { href: a.getAttribute("href"), img: img ? img.getAttribute("src") : null, alt: img ? img.alt : "", w: img ? img.getAttribute("width") : 1414, h: img ? img.getAttribute("height") : 1000,
       title: t("h3"), from: t(".from"), date: t(".date"), cid: t(".cid"), pdf: /\.pdf$/i.test(a.getAttribute("href")),
       tags: [].map.call(b.querySelectorAll(".tags span"), function (s) { return s.textContent.trim(); }) };
   });
-  var gx = document.createElement("div"); gx.className = "cgx";
-  gx.innerHTML = '<figure class="cgx-feat"><button type="button" class="cgx-shot" aria-label="View this certificate full size"></button>' +
-    '<figcaption class="cgx-cap" aria-live="polite"></figcaption></figure>' +
-    '<div class="cgx-side"><p class="cgx-kick">The collection · ' + pad(n) + ' certificates</p><ol class="cgx-index" role="tablist" aria-label="Certificates" aria-orientation="vertical"></ol></div>';
-  rail.parentNode.insertBefore(gx, rail); rail.hidden = true;
-  var line = rail.parentNode.querySelector(".string"); if (line) line.hidden = true;
-  var shot = gx.querySelector(".cgx-shot"), cap = gx.querySelector(".cgx-cap"), list = gx.querySelector(".cgx-index"), feat = gx.querySelector(".cgx-feat");
-  shot.id = "cgxPanel"; shot.setAttribute("role", "tabpanel");
+  var grid = document.createElement("ol"); grid.className = "cgg"; grid.setAttribute("aria-label", "Certificates");
   info.forEach(function (d, i) {
-    var li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.setAttribute("role", "tab"); b.id = "cgxTab" + i; b.setAttribute("aria-controls", "cgxPanel");
-    b.innerHTML = '<span class="cgx-th" aria-hidden="true">' + (d.img ? '<img src="' + d.img + '" alt="" loading="lazy">' : '<i class="fa-solid fa-award"></i>') + "</span>" +
-      '<span class="cgx-no" aria-hidden="true">' + pad(i + 1) + '</span><span class="cgx-t"><b>' + esc(d.title) + "</b><small>" + esc(d.from) + "</small></span>";
-    b.addEventListener("click", function () { show(i, true); if (window.matchMedia && matchMedia("(max-width: 900px)").matches) feat.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
-    li.appendChild(b); list.appendChild(li);
+    var li = document.createElement("li"); li.className = "cgg-card"; li.style.setProperty("--i", i);
+    li.innerHTML = '<button type="button" class="cgg-thumb" aria-label="View the ' + esc(d.title) + ' certificate full size">' +
+        (d.img ? '<img src="' + esc(d.img) + '" alt="" width="' + d.w + '" height="' + d.h + '" loading="lazy" decoding="async">' : '<span class="cgg-ph"><i class="fa-solid fa-award"></i></span>') +
+        '<span class="cgg-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> View</span></button>' +
+      '<div class="cgg-meta"><p class="cgg-no" aria-hidden="true">' + pad(i + 1) + "</p><h3>" + esc(d.title) + "</h3>" +
+        '<p class="cgg-from">' + esc(d.from) + "</p>" + (d.date ? '<p class="cgg-date">' + esc(d.date) + "</p>" : "") +
+        (d.tags.length ? '<p class="cgg-tags">' + d.tags.map(esc).join(" · ") + "</p>" : "") +
+        (d.cid ? '<p class="cgg-cid">' + esc(d.cid) + "</p>" : "") +
+        '<p class="cgg-acts"><a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + (d.pdf ? '<i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Open the PDF' : "Open the original") + ' <span aria-hidden="true">↗</span></a></p></div>';
+    li.querySelector(".cgg-thumb").addEventListener("click", function () { openAt(i, this); });
+    grid.appendChild(li);
   });
-  var tabs = [].slice.call(list.querySelectorAll("button")), sel = -1;
-  list.addEventListener("keydown", function (e) {
-    var k = e.key, i = tabs.indexOf(document.activeElement); if (i < 0) return;
-    var j = k === "ArrowDown" || k === "ArrowRight" ? (i + 1) % n : k === "ArrowUp" || k === "ArrowLeft" ? (i - 1 + n) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
-    if (j < 0) return; e.preventDefault(); tabs[j].focus(); show(j, true);
-  });
-  function paint(i) {
-    var d = info[i];
-    shot.innerHTML = d.img ? '<img src="' + d.img + '" alt="' + esc(d.alt) + '">' : '<span class="cgx-paper">' + (d.paper ? d.paper.innerHTML : "") + "</span>";
-    shot.classList.toggle("is-paper", !d.img);
-    cap.innerHTML = '<p class="cgx-num">No. ' + pad(i + 1) + " <span>of " + pad(n) + "</span></p><h3>" + esc(d.title) + "</h3>" +
-      '<p class="cgx-from">' + esc(d.from) + (d.date ? " · " + esc(d.date) : "") + "</p>" +
-      (d.tags.length ? '<p class="cgx-tags">' + d.tags.map(esc).join(" · ") + "</p>" : "") +
-      (d.cid ? '<p class="cgx-cid">' + esc(d.cid) + "</p>" : "") +
-      '<p class="cgx-acts"><button type="button" class="cgx-view">View full size</button>' +
-      '<a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + (d.pdf ? "Open the PDF" : "Open the original") + ' <span aria-hidden="true">↗</span></a></p>';
-    cap.querySelector(".cgx-view").addEventListener("click", function () { openAt(sel); });
+  rail.parentNode.insertBefore(grid, rail); rail.hidden = true;
+  var line = rail.parentNode.querySelector(".string"); if (line) line.hidden = true;
+  // cards rise in as the grid comes on screen
+  if ("IntersectionObserver" in window && !reduce) {
+    grid.classList.add("pre");
+    var gio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { grid.classList.remove("pre"); gio.disconnect(); } }, { threshold: .08 });
+    gio.observe(grid);
   }
-  var swapT = 0, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function show(i, anim) {
-    if (i === sel) return; sel = i;
-    tabs.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
-    shot.setAttribute("aria-labelledby", "cgxTab" + i);
-    if (!anim || reduce) { paint(i); return; }
-    clearTimeout(swapT); feat.classList.add("is-out");
-    swapT = setTimeout(function () { paint(i); feat.classList.remove("is-out"); }, 260);
-  }
-  shot.addEventListener("click", function () { openAt(sel); });
-  show(0, false);
+
 
 
   // ---- lightbox ----
@@ -113,8 +92,26 @@
   });
   stage.addEventListener("click", function (e) { if (swiped && e.target.closest("a")) e.preventDefault(); swiped = false; });
 
-  function openAt(i) {
+  function openAt(i, from) {
     track.style.transition = "none"; go(i); void track.offsetWidth; track.style.transition = "";
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    // the print grows out of the thumbnail that was clicked
+    var to = track.children[i] && track.children[i].querySelector(".cgl-shot img"), src = from && from.querySelector("img");
+    if (!to || !src || reduce || !to.animate) return;
+    var a = src.getBoundingClientRect(), b = to.getBoundingClientRect(); if (!b.width || !b.height) return;
+    to.style.transformOrigin = "0 0";
+    to.animate([{ transform: "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px) scale(" + (a.width / b.width) + "," + (a.height / b.height) + ")", opacity: .7 }, { transform: "none", opacity: 1 }],
+      { duration: 520, easing: "cubic-bezier(.22,1,.36,1)" });
   }
+})();
+
+// Credentials jump row: "Education" opens the Education tab in About
+(function () {
+  var a = document.querySelector(".cred-jump [data-edu]"), t = document.getElementById("abmT3"); if (!a || !t) return;
+  a.addEventListener("click", function (e) {
+    e.preventDefault(); t.click();
+    var card = t.closest(".ab-card") || t, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: card.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? "auto" : "smooth" });
+    setTimeout(function () { t.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+  });
 })();

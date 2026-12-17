@@ -389,12 +389,15 @@
 
   // 4. Active link while scrolling
   var navLinks = $$(".links a");
-  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  // a link can also light up for related sections (data-also="rates" on Services & Rates, "tools" on Credentials)
+  var owner = {};
+  navLinks.forEach(function (a) { var ids = [a.getAttribute("href").slice(1)].concat((a.getAttribute("data-also") || "").split(" ").filter(Boolean)); ids.forEach(function (id) { owner[id] = a; }); });
+  var sections = Object.keys(owner).map(function (id) { return document.getElementById(id); }).filter(Boolean);
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+        navLinks.forEach(function (a) { a.classList.toggle("active", a === owner[e.target.id]); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { spy.observe(s); });
